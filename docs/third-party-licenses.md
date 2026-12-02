@@ -175,7 +175,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/fxamacker/cbor/v2` | `v2.9.1` | apeiro-provider-operator, ironcore-operator |
 | `github.com/go-task/slim-sprig/v3` | `v3.0.0` | apeiro-provider-operator |
 | `github.com/json-iterator/go` | `v1.1.12` | apeiro-provider-operator, ironcore-operator |
-| `github.com/onsi/ginkgo/v2` | `v2.34.0` | apeiro-provider-operator |
+| `github.com/onsi/ginkgo/v2` | `v2.35.0` | apeiro-provider-operator |
 | `github.com/onsi/gomega` | `v1.44.0` | apeiro-provider-operator |
 | `github.com/x448/float16` | `v0.8.4` | apeiro-provider-operator, ironcore-operator |
 | `go.uber.org/multierr` | `v1.11.0` | apeiro-provider-operator, ironcore-operator |
