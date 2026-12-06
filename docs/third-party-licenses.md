@@ -127,11 +127,11 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/pmezard/go-difflib` | `v1.0.1-0.20181226105442-5d4384ee4fb2` | apeiro-provider-operator, ironcore-operator |
 | `github.com/spf13/pflag` | `v1.0.10` | apeiro-provider-operator, ironcore-operator |
 | `go4.org/netipx` | `v0.0.0-20231129151722-fdeea329fbba` | ironcore-operator |
-| `golang.org/x/crypto` | `v0.59.0` | ironcore-operator |
+| `golang.org/x/crypto` | `v0.60.0` | ironcore-operator |
 | `golang.org/x/exp` | `v0.0.0-20260410095643-746e56fc9e2f` | apeiro-provider-operator |
 | `golang.org/x/mod` | `v0.41.0` | apeiro-provider-operator |
 | `golang.org/x/net` | `v0.60.0` | apeiro-provider-operator |
-| `golang.org/x/net` | `v0.62.0` | ironcore-operator |
+| `golang.org/x/net` | `v0.63.0` | ironcore-operator |
 | `golang.org/x/oauth2` | `v0.36.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/sync` | `v0.23.0` | apeiro-provider-operator |
 | `golang.org/x/sync` | `v0.25.0` | ironcore-operator |
