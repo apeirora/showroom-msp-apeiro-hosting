@@ -91,6 +91,62 @@ jobs:
       - name: Log in to GitHub Container Registry
         run: helm registry login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Bake immutable image digests into chart values
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          OWNER="${OWNER,,}"
+          oci_digest() {
+            local repo="$1" tag="$2"
+            python3 - "$repo" "$tag" <<'PY'
+          import base64, json, os, sys, urllib.request
+          repo, tag = sys.argv[1], sys.argv[2]
+          b64 = base64.b64encode(f"token:{os.environ['GH_TOKEN']}".encode()).decode()
+          req = urllib.request.Request(
+              f"https://ghcr.io/token?service=ghcr.io&scope=repository:{repo}:pull",
+              headers={"Authorization": f"Basic {b64}"},
+          )
+          bearer = json.loads(urllib.request.urlopen(req).read())["token"]
+          accept = ", ".join([
+              "application/vnd.oci.image.index.v1+json",
+              "application/vnd.docker.distribution.manifest.list.v2+json",
+              "application/vnd.oci.image.manifest.v1+json",
+              "application/vnd.docker.distribution.manifest.v2+json",
+          ])
+          req2 = urllib.request.Request(
+              f"https://ghcr.io/v2/{repo}/manifests/{tag}",
+              method="HEAD",
+              headers={"Authorization": f"Bearer {bearer}", "Accept": accept},
+          )
+          with urllib.request.urlopen(req2) as resp:
+              print(resp.headers["Docker-Content-Digest"])
+          PY
+          }
+          image_tag() {
+            local image="$1"
+            local digest
+            digest="$(oci_digest "${OWNER}/${image}" "${VERSION}")"
+            if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+              echo "::error::Failed to resolve sha256 digest for ${OWNER}/${image}:${VERSION} (got: '${digest}')" >&2
+              exit 1
+            fi
+            printf '%s@%s' "${VERSION}" "${digest}"
+          }
+
+          APEIRO_PROVIDER_OPERATOR_TAG="$(image_tag apeiro-provider-operator)"
+          APEIROPROVIDER_UI_TAG="$(image_tag apeiroprovider-ui)"
+          IRONCORE_OPERATOR_TAG="$(image_tag ironcore-operator)"
+          export APEIRO_PROVIDER_OPERATOR_TAG APEIROPROVIDER_UI_TAG IRONCORE_OPERATOR_TAG
+
+          yq -i '.image.tag = strenv(APEIRO_PROVIDER_OPERATOR_TAG)' charts/apeiroprovider-operator/values.yaml
+          yq -i '.ui.image.tag = strenv(APEIROPROVIDER_UI_TAG)' charts/apeiroprovider-ui/values.yaml
+          yq -i '
+            .global.imageTag = "" |
+            .controllerManager.container.image.tag = strenv(IRONCORE_OPERATOR_TAG)
+          ' charts/ironcore-operator/values.yaml
+
       - name: Package and push charts at the release version
         run: |
           set -euo pipefail
