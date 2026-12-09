@@ -1,71 +1,75 @@
-# OCM component for the Apeiro hosting provider stack.
+# OCM v2 component constructor for the Apeiro Hosting provider stack.
 #
-# Every image and chart is referenced at the same ${VERSION} — the one the
-# publish workflow stamps into all of them — so a component version always
-# resolves to a self-consistent set of artefacts.
-#
-# Rendered by .github/workflows/publish.yml; ${VERSION} and
-# ${GITHUB_REPOSITORY_OWNER} are substituted by the OCM CLI.
-name: showroom.apeirora.eu/apeiro-hosting
-version: ${VERSION}
-provider:
-  name: ${GITHUB_REPOSITORY_OWNER}
-
-resources:
-  # ---------------------------------------------------------------- images
-  - name: apeiro-provider-operator-image
-    type: ociImage
+# Every image and chart is pinned by tag and immutable digest by
+# .github/workflows/publish.yml and signed keyless with Sigstore.
+components:
+  - name: showroom.apeirora.eu/apeiro-hosting
     version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/apeiro-provider-operator:${VERSION}
+    provider:
+      name: apeirora
+    resources:
+      # ---------------------------------------------------------------- images
+      - name: apeiro-provider-operator-image
+        type: ociImage
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIRO_PROVIDER_OPERATOR_IMAGE_REF}"
 
-  - name: apeiroprovider-ui-image
-    type: ociImage
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/apeiroprovider-ui:${VERSION}
+      - name: apeiroprovider-ui-image
+        type: ociImage
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIROPROVIDER_UI_IMAGE_REF}"
 
-  - name: ironcore-operator-image
-    type: ociImage
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/ironcore-operator:${VERSION}
+      - name: ironcore-operator-image
+        type: ociImage
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${IRONCORE_OPERATOR_IMAGE_REF}"
 
-  # ----------------------------------------------------------- helm charts
-  - name: apeiroprovider-operator-chart
-    type: helmChart
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts/apeiroprovider-operator:${VERSION}
+      # ----------------------------------------------------------- helm charts
+      - name: apeiroprovider-operator-chart
+        type: helmChart
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIROPROVIDER_OPERATOR_CHART_REF}"
 
-  - name: apeiroprovider-pm-integration-chart
-    type: helmChart
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts/apeiroprovider-pm-integration:${VERSION}
+      - name: apeiroprovider-pm-integration-chart
+        type: helmChart
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIROPROVIDER_PM_INTEGRATION_CHART_REF}"
 
-  - name: apeiroprovider-sync-agent-chart
-    type: helmChart
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts/apeiroprovider-sync-agent:${VERSION}
+      - name: apeiroprovider-sync-agent-chart
+        type: helmChart
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIROPROVIDER_SYNC_AGENT_CHART_REF}"
 
-  - name: apeiroprovider-ui-chart
-    type: helmChart
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts/apeiroprovider-ui:${VERSION}
+      - name: apeiroprovider-ui-chart
+        type: helmChart
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${APEIROPROVIDER_UI_CHART_REF}"
 
-  - name: ironcore-operator-chart
-    type: helmChart
-    version: "${VERSION}"
-    access:
-      type: ociArtifact
-      imageReference: ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts/ironcore-operator:${VERSION}
+      - name: ironcore-operator-chart
+        type: helmChart
+        version: "${VERSION}"
+        relation: local
+        access:
+          type: ociArtifact
+          imageReference: "${IRONCORE_OPERATOR_CHART_REF}"
