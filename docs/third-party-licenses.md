@@ -17,8 +17,8 @@ build-time tooling and are not part of any shipped artefact.
 
 ## Summary
 
-- **144** distinct third-party dependencies across **3** published components.
-- Licences in use: `Apache-2.0` (57), `MIT` (33), `BSD-3-Clause` (33), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `Apache-2.0 AND MIT` (2), `ISC` (1), `Unlicense OR Apache-2.0` (1).
+- **139** distinct third-party dependencies across **3** published components.
+- Licences in use: `Apache-2.0` (57), `MIT` (33), `BSD-3-Clause` (27), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND MIT` (3), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `ISC` (1), `Unlicense OR Apache-2.0` (1).
 - **No copyleft dependencies.** Every licence above is permissive (Apache-2.0, BSD, MIT, ISC), so redistribution under Apache-2.0 carries no source-disclosure obligation.
 
 ## Obligations
@@ -111,7 +111,45 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `sigs.k8s.io/randfill` | `v1.0.0` | apeiro-provider-operator, ironcore-operator |
 | `sigs.k8s.io/structured-merge-diff/v6` | `v6.4.2` | apeiro-provider-operator, ironcore-operator |
 
-### BSD-3-Clause (33)
+### MIT (33)
+
+| Dependency | Version | Used by |
+|---|---|---|
+| `@tanstack/react-virtual` | `3.14.26` | ui |
+| `@tanstack/virtual-core` | `3.19.11` | ui |
+| `@types/jquery` | `3.5.34` | ui |
+| `@types/openui5` | `1.154.0` | ui |
+| `@types/qunit` | `2.19.14` | ui |
+| `@types/react` | `19.3.3` | ui |
+| `@types/react-dom` | `19.3.0` | ui |
+| `@types/sizzle` | `2.3.10` | ui |
+| `@types/trusted-types` | `2.0.7` | ui |
+| `@zxing/library` | `0.21.3` | ui |
+| `clsx` | `2.1.1` | ui |
+| `csstype` | `3.2.3` | ui |
+| `github.com/Masterminds/semver/v3` | `v3.5.0` | apeiro-provider-operator |
+| `github.com/beorn7/perks` | `v1.0.1` | apeiro-provider-operator, ironcore-operator |
+| `github.com/blang/semver/v4` | `v4.0.0` | apeiro-provider-operator |
+| `github.com/cenkalti/backoff/v5` | `v5.0.3` | apeiro-provider-operator |
+| `github.com/cespare/xxhash/v2` | `v2.3.0` | apeiro-provider-operator, ironcore-operator |
+| `github.com/emicklei/go-restful/v3` | `v3.13.0` | apeiro-provider-operator, ironcore-operator |
+| `github.com/felixge/httpsnoop` | `v1.0.4` | apeiro-provider-operator |
+| `github.com/fxamacker/cbor/v2` | `v2.9.1` | apeiro-provider-operator, ironcore-operator |
+| `github.com/go-task/slim-sprig/v3` | `v3.0.0` | apeiro-provider-operator |
+| `github.com/json-iterator/go` | `v1.1.12` | apeiro-provider-operator, ironcore-operator |
+| `github.com/onsi/ginkgo/v2` | `v2.36.0` | apeiro-provider-operator |
+| `github.com/onsi/gomega` | `v1.44.0` | apeiro-provider-operator |
+| `github.com/x448/float16` | `v0.8.4` | apeiro-provider-operator, ironcore-operator |
+| `go.uber.org/multierr` | `v1.11.0` | apeiro-provider-operator, ironcore-operator |
+| `go.uber.org/zap` | `v1.27.1` | apeiro-provider-operator, ironcore-operator |
+| `graphql` | `16.14.2` | ui |
+| `graphql-sse` | `2.6.4` | ui |
+| `react` | `19.3.1` | ui |
+| `react-dom` | `19.3.1` | ui |
+| `scheduler` | `0.28.0` | ui |
+| `ts-custom-error` | `3.3.1` | ui |
+
+### BSD-3-Clause (27)
 
 | Dependency | Version | Used by |
 |---|---|---|
@@ -129,70 +167,26 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `go4.org/netipx` | `v0.0.0-20231129151722-fdeea329fbba` | ironcore-operator |
 | `golang.org/x/crypto` | `v0.60.0` | ironcore-operator |
 | `golang.org/x/exp` | `v0.0.0-20260410095643-746e56fc9e2f` | apeiro-provider-operator |
-| `golang.org/x/mod` | `v0.41.0` | apeiro-provider-operator |
-| `golang.org/x/net` | `v0.60.0` | apeiro-provider-operator |
-| `golang.org/x/net` | `v0.63.0` | ironcore-operator |
+| `golang.org/x/mod` | `v0.43.0` | apeiro-provider-operator |
+| `golang.org/x/net` | `v0.63.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/oauth2` | `v0.36.0` | apeiro-provider-operator, ironcore-operator |
-| `golang.org/x/sync` | `v0.23.0` | apeiro-provider-operator |
-| `golang.org/x/sync` | `v0.25.0` | ironcore-operator |
-| `golang.org/x/sys` | `v0.48.0` | apeiro-provider-operator |
-| `golang.org/x/sys` | `v0.50.0` | ironcore-operator |
-| `golang.org/x/term` | `v0.46.0` | apeiro-provider-operator |
-| `golang.org/x/term` | `v0.48.0` | ironcore-operator |
-| `golang.org/x/text` | `v0.42.0` | apeiro-provider-operator |
-| `golang.org/x/text` | `v0.44.0` | ironcore-operator |
+| `golang.org/x/sync` | `v0.25.0` | apeiro-provider-operator, ironcore-operator |
+| `golang.org/x/sys` | `v0.50.0` | apeiro-provider-operator, ironcore-operator |
+| `golang.org/x/term` | `v0.48.0` | apeiro-provider-operator, ironcore-operator |
+| `golang.org/x/text` | `v0.44.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/time` | `v0.15.0` | apeiro-provider-operator, ironcore-operator |
-| `golang.org/x/tools` | `v0.49.0` | apeiro-provider-operator |
-| `google.golang.org/protobuf` | `v1.36.12` | ironcore-operator |
-| `google.golang.org/protobuf` | `v1.36.12-0.20260120151049-f2248ac996af` | apeiro-provider-operator |
+| `golang.org/x/tools` | `v0.53.0` | apeiro-provider-operator |
+| `google.golang.org/protobuf` | `v1.36.12` | apeiro-provider-operator, ironcore-operator |
 | `gopkg.in/evanphx/json-patch.v4` | `v4.13.0` | apeiro-provider-operator, ironcore-operator |
 | `gopkg.in/inf.v0` | `v0.9.1` | apeiro-provider-operator, ironcore-operator |
 | `lit-html` | `2.8.0` | ui |
-
-### MIT (33)
-
-| Dependency | Version | Used by |
-|---|---|---|
-| `@tanstack/react-virtual` | `3.14.26` | ui |
-| `@tanstack/virtual-core` | `3.19.11` | ui |
-| `@types/jquery` | `3.5.34` | ui |
-| `@types/openui5` | `1.154.0` | ui |
-| `@types/qunit` | `2.19.14` | ui |
-| `@types/react` | `19.3.3` | ui |
-| `@types/react-dom` | `19.3.0` | ui |
-| `@types/sizzle` | `2.3.10` | ui |
-| `@types/trusted-types` | `2.0.7` | ui |
-| `@zxing/library` | `0.21.3` | ui |
-| `clsx` | `2.1.1` | ui |
-| `csstype` | `3.2.3` | ui |
-| `github.com/Masterminds/semver/v3` | `v3.4.0` | apeiro-provider-operator |
-| `github.com/beorn7/perks` | `v1.0.1` | apeiro-provider-operator, ironcore-operator |
-| `github.com/blang/semver/v4` | `v4.0.0` | apeiro-provider-operator |
-| `github.com/cenkalti/backoff/v5` | `v5.0.3` | apeiro-provider-operator |
-| `github.com/cespare/xxhash/v2` | `v2.3.0` | apeiro-provider-operator, ironcore-operator |
-| `github.com/emicklei/go-restful/v3` | `v3.13.0` | apeiro-provider-operator, ironcore-operator |
-| `github.com/felixge/httpsnoop` | `v1.0.4` | apeiro-provider-operator |
-| `github.com/fxamacker/cbor/v2` | `v2.9.1` | apeiro-provider-operator, ironcore-operator |
-| `github.com/go-task/slim-sprig/v3` | `v3.0.0` | apeiro-provider-operator |
-| `github.com/json-iterator/go` | `v1.1.12` | apeiro-provider-operator, ironcore-operator |
-| `github.com/onsi/ginkgo/v2` | `v2.35.0` | apeiro-provider-operator |
-| `github.com/onsi/gomega` | `v1.44.0` | apeiro-provider-operator |
-| `github.com/x448/float16` | `v0.8.4` | apeiro-provider-operator, ironcore-operator |
-| `go.uber.org/multierr` | `v1.11.0` | apeiro-provider-operator, ironcore-operator |
-| `go.uber.org/zap` | `v1.27.1` | apeiro-provider-operator, ironcore-operator |
-| `graphql` | `16.14.2` | ui |
-| `graphql-sse` | `2.6.4` | ui |
-| `react` | `19.3.1` | ui |
-| `react-dom` | `19.3.1` | ui |
-| `scheduler` | `0.28.0` | ui |
-| `ts-custom-error` | `3.3.1` | ui |
 
 ### Apache-2.0 AND BSD-3-Clause (14)
 
 | Dependency | Version | Used by |
 |---|---|---|
 | `github.com/google/cel-go` | `v0.29.2` | apeiro-provider-operator |
-| `github.com/google/pprof` | `v0.0.0-20260402051712-545e8a4df936` | apeiro-provider-operator |
+| `github.com/google/pprof` | `v0.0.0-20261207092506-5fc685c84086` | apeiro-provider-operator |
 | `github.com/prometheus/client_golang` | `v1.24.0` | apeiro-provider-operator, ironcore-operator |
 | `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | `v0.69.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel` | `v1.47.0` | apeiro-provider-operator |
@@ -214,12 +208,13 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `k8s.io/kube-openapi` | `v0.0.0-20260721132016-d427ff9ee9ad` | apeiro-provider-operator, ironcore-operator |
 | `sigs.k8s.io/yaml` | `v1.6.0` | apeiro-provider-operator, ironcore-operator |
 
-### Apache-2.0 AND MIT (2)
+### Apache-2.0 AND MIT (3)
 
 | Dependency | Version | Used by |
 |---|---|---|
 | `go.yaml.in/yaml/v2` | `v2.4.4` | apeiro-provider-operator, ironcore-operator |
-| `go.yaml.in/yaml/v3` | `v3.0.5` | apeiro-provider-operator, ironcore-operator |
+| `go.yaml.in/yaml/v3` | `v3.0.5` | ironcore-operator |
+| `go.yaml.in/yaml/v3` | `v3.0.6` | apeiro-provider-operator |
 
 ### ISC (1)
 
