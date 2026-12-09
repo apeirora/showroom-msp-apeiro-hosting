@@ -17,8 +17,8 @@ build-time tooling and are not part of any shipped artefact.
 
 ## Summary
 
-- **139** distinct third-party dependencies across **3** published components.
-- Licences in use: `Apache-2.0` (57), `MIT` (33), `BSD-3-Clause` (27), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND MIT` (3), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `ISC` (1), `Unlicense OR Apache-2.0` (1).
+- **137** distinct third-party dependencies across **3** published components.
+- Licences in use: `Apache-2.0` (56), `MIT` (33), `BSD-3-Clause` (26), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND MIT` (3), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `ISC` (1), `Unlicense OR Apache-2.0` (1).
 - **No copyleft dependencies.** Every licence above is permissive (Apache-2.0, BSD, MIT, ISC), so redistribution under Apache-2.0 carries no source-disclosure obligation.
 
 ## Obligations
@@ -49,7 +49,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 
 ## Full inventory
 
-### Apache-2.0 (57)
+### Apache-2.0 (56)
 
 | Dependency | Version | Used by |
 |---|---|---|
@@ -83,7 +83,6 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/go-openapi/swag/stringutils` | `v0.29.2` | apeiro-provider-operator, ironcore-operator |
 | `github.com/go-openapi/swag/typeutils` | `v0.29.2` | apeiro-provider-operator, ironcore-operator |
 | `github.com/go-openapi/swag/yamlutils` | `v0.29.2` | apeiro-provider-operator, ironcore-operator |
-| `github.com/google/btree` | `v1.1.3` | apeiro-provider-operator |
 | `github.com/google/gnostic-models` | `v0.7.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/inconshreveable/mousetrap` | `v1.1.0` | apeiro-provider-operator |
 | `github.com/ironcore-dev/ironcore` | `v0.9.0` | ironcore-operator |
@@ -138,7 +137,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/go-task/slim-sprig/v3` | `v3.0.0` | apeiro-provider-operator |
 | `github.com/json-iterator/go` | `v1.1.12` | apeiro-provider-operator, ironcore-operator |
 | `github.com/onsi/ginkgo/v2` | `v2.36.0` | apeiro-provider-operator |
-| `github.com/onsi/gomega` | `v1.44.0` | apeiro-provider-operator |
+| `github.com/onsi/gomega` | `v1.45.0` | apeiro-provider-operator |
 | `github.com/x448/float16` | `v0.8.4` | apeiro-provider-operator, ironcore-operator |
 | `go.uber.org/multierr` | `v1.11.0` | apeiro-provider-operator, ironcore-operator |
 | `go.uber.org/zap` | `v1.27.1` | apeiro-provider-operator, ironcore-operator |
@@ -149,7 +148,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `scheduler` | `0.28.0` | ui |
 | `ts-custom-error` | `3.3.1` | ui |
 
-### BSD-3-Clause (27)
+### BSD-3-Clause (26)
 
 | Dependency | Version | Used by |
 |---|---|---|
@@ -157,7 +156,6 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/antlr4-go/antlr/v4` | `v4.13.1` | apeiro-provider-operator |
 | `github.com/evanphx/json-patch/v5` | `v5.9.11` | apeiro-provider-operator, ironcore-operator |
 | `github.com/fsnotify/fsnotify` | `v1.9.0` | apeiro-provider-operator, ironcore-operator |
-| `github.com/gogo/protobuf` | `v1.3.2` | apeiro-provider-operator |
 | `github.com/google/go-cmp` | `v0.7.0` | apeiro-provider-operator |
 | `github.com/google/uuid` | `v1.6.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.29.0` | apeiro-provider-operator |
