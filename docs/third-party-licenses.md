@@ -17,8 +17,8 @@ build-time tooling and are not part of any shipped artefact.
 
 ## Summary
 
-- **137** distinct third-party dependencies across **3** published components.
-- Licences in use: `Apache-2.0` (56), `MIT` (33), `BSD-3-Clause` (26), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND MIT` (3), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `ISC` (1), `Unlicense OR Apache-2.0` (1).
+- **141** distinct third-party dependencies across **3** published components.
+- Licences in use: `Apache-2.0` (56), `MIT` (33), `BSD-3-Clause` (30), `Apache-2.0 AND BSD-3-Clause` (14), `Apache-2.0 AND MIT` (3), `Apache-2.0 AND BSD-3-Clause AND MIT` (3), `ISC` (1), `Unlicense OR Apache-2.0` (1).
 - **No copyleft dependencies.** Every licence above is permissive (Apache-2.0, BSD, MIT, ISC), so redistribution under Apache-2.0 carries no source-disclosure obligation.
 
 ## Obligations
@@ -148,7 +148,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `scheduler` | `0.28.0` | ui |
 | `ts-custom-error` | `3.3.1` | ui |
 
-### BSD-3-Clause (26)
+### BSD-3-Clause (30)
 
 | Dependency | Version | Used by |
 |---|---|---|
@@ -163,15 +163,19 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/pmezard/go-difflib` | `v1.0.1-0.20181226105442-5d4384ee4fb2` | apeiro-provider-operator, ironcore-operator |
 | `github.com/spf13/pflag` | `v1.0.10` | apeiro-provider-operator, ironcore-operator |
 | `go4.org/netipx` | `v0.0.0-20231129151722-fdeea329fbba` | ironcore-operator |
-| `golang.org/x/crypto` | `v0.60.0` | ironcore-operator |
+| `golang.org/x/crypto` | `v0.61.0` | ironcore-operator |
 | `golang.org/x/exp` | `v0.0.0-20260410095643-746e56fc9e2f` | apeiro-provider-operator |
 | `golang.org/x/mod` | `v0.43.0` | apeiro-provider-operator |
-| `golang.org/x/net` | `v0.63.0` | apeiro-provider-operator, ironcore-operator |
+| `golang.org/x/net` | `v0.63.0` | apeiro-provider-operator |
+| `golang.org/x/net` | `v0.64.0` | ironcore-operator |
 | `golang.org/x/oauth2` | `v0.36.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/sync` | `v0.25.0` | apeiro-provider-operator, ironcore-operator |
-| `golang.org/x/sys` | `v0.50.0` | apeiro-provider-operator, ironcore-operator |
-| `golang.org/x/term` | `v0.48.0` | apeiro-provider-operator, ironcore-operator |
-| `golang.org/x/text` | `v0.44.0` | apeiro-provider-operator, ironcore-operator |
+| `golang.org/x/sys` | `v0.50.0` | apeiro-provider-operator |
+| `golang.org/x/sys` | `v0.51.0` | ironcore-operator |
+| `golang.org/x/term` | `v0.48.0` | apeiro-provider-operator |
+| `golang.org/x/term` | `v0.49.0` | ironcore-operator |
+| `golang.org/x/text` | `v0.44.0` | apeiro-provider-operator |
+| `golang.org/x/text` | `v0.45.0` | ironcore-operator |
 | `golang.org/x/time` | `v0.15.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/tools` | `v0.53.0` | apeiro-provider-operator |
 | `google.golang.org/protobuf` | `v1.36.12` | apeiro-provider-operator, ironcore-operator |
