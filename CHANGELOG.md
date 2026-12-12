@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.38.8](https://github.com/apeirora/showroom-msp-apeiro-hosting/compare/v0.38.7...v0.38.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update kubernetes monorepo to v0.37.4 ([#146](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/146)) ([e850728](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/e8507280a2a694d6bb212da8c2a8945d925fdba0))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.36.0 ([#139](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/139)) ([7677cf5](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7677cf5de0ca00c45873defd44bd9176b2fd2cf7))
+* **deps:** update module github.com/onsi/gomega to v1.45.0 ([#140](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/140)) ([7fcdb05](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7fcdb05281e4438a0f567d1ac5d3ab1f96d0a9a2))
+* **deps:** update module golang.org/x/crypto to v0.61.0 ([#148](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/148)) ([4961f74](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/4961f744ab228edb074c1f5cadc980769e85b82e))
+
 ## [0.38.7](https://github.com/apeirora/showroom-msp-apeiro-hosting/compare/v0.38.6...v0.38.7) (2026-12-08)
 
 
