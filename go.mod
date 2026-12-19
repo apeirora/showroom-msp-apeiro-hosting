@@ -3,7 +3,7 @@ module github.com/apeirora/showroom-msp-apeiro-hosting
 go 1.27.0
 
 require (
-	github.com/onsi/ginkgo/v2 v2.38.0
+	github.com/onsi/ginkgo/v2 v2.39.0
 	github.com/onsi/gomega v1.46.0
 	k8s.io/api v0.38.0
 	k8s.io/apimachinery v0.38.0
