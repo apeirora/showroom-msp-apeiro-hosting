@@ -13,6 +13,11 @@ import (
 	ironcorev1alpha1 "github.com/apeirora/showroom-msp-apeiro-hosting/ironcore-operator/api/v1alpha1"
 )
 
+const (
+	str_sshkey_resolve_test_sshKeyKind   = "SSHKey"
+	str_sshkey_resolve_test_secretKind   = "Secret"
+	str_sshkey_resolve_test_sharedSSHStr = "shared-ssh"
+)
 const ns1 = "ns1"
 
 func ptr(s string) *string { return &s }
@@ -24,9 +29,9 @@ func TestIsSSHKeyResourceRef(t *testing.T) {
 		want bool
 	}{
 		{"nil", nil, false},
-		{"secret", &corev1.TypedObjectReference{Kind: "Secret", Name: "s"}, false},
-		{"sshkey", &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: "SSHKey", Name: "k"}, true},
-		{"sshkey-wrong-group", &corev1.TypedObjectReference{APIGroup: ptr("other"), Kind: "SSHKey", Name: "k"}, false},
+		{"secret", &corev1.TypedObjectReference{Kind: str_sshkey_resolve_test_secretKind, Name: "s"}, false},
+		{"sshkey", &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: str_sshkey_resolve_test_sshKeyKind, Name: "k"}, true},
+		{"sshkey-wrong-group", &corev1.TypedObjectReference{APIGroup: ptr("other"), Kind: str_sshkey_resolve_test_sshKeyKind, Name: "k"}, false},
 	}
 	for _, c := range cases {
 		if got := isSSHKeyResourceRef(c.ref); got != c.want {
@@ -45,9 +50,9 @@ func TestSecretKeyRef_DefaultAndExplicit(t *testing.T) {
 		t.Fatalf("default: got %v shared=%v", nn, shared)
 	}
 
-	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{Kind: "Secret", Name: "shared-ssh"}
+	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{Kind: str_sshkey_resolve_test_secretKind, Name: str_sshkey_resolve_test_sharedSSHStr}
 	nn, shared = secretKeyRef(vm)
-	if !shared || nn.Name != "shared-ssh" || nn.Namespace != ns1 {
+	if !shared || nn.Name != str_sshkey_resolve_test_sharedSSHStr || nn.Namespace != ns1 {
 		t.Fatalf("explicit: got %v shared=%v", nn, shared)
 	}
 }
@@ -78,9 +83,9 @@ func TestResolveSSHKeyResource(t *testing.T) {
 	vm := &ironcorev1alpha1.IronCoreVM{}
 	vm.Name = "vm"
 	vm.Namespace = ns1
-	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: "SSHKey", Name: "shared"}
+	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: str_sshkey_resolve_test_sshKeyKind, Name: "shared"}
 
-	r := fakeReconciler(newSSHKey(ns1, "shared", "ssh-ed25519 AAAA vm@ns1", "shared-ssh"))
+	r := fakeReconciler(newSSHKey(ns1, "shared", "ssh-ed25519 AAAA vm@ns1", str_sshkey_resolve_test_sharedSSHStr))
 	nn, pub, err := r.resolveSSHKeyResource(context.Background(), vm)
 	if err != nil {
 		t.Fatalf("unexpected err: %v", err)
@@ -88,7 +93,7 @@ func TestResolveSSHKeyResource(t *testing.T) {
 	if pub != "ssh-ed25519 AAAA vm@ns1" {
 		t.Errorf("pub = %q", pub)
 	}
-	if nn.Name != "shared-ssh" || nn.Namespace != ns1 {
+	if nn.Name != str_sshkey_resolve_test_sharedSSHStr || nn.Namespace != ns1 {
 		t.Errorf("secret ref = %v, want shared-ssh/ns1", nn)
 	}
 }
@@ -97,7 +102,7 @@ func TestResolveSSHKeyResource_NotReady(t *testing.T) {
 	vm := &ironcorev1alpha1.IronCoreVM{}
 	vm.Name = "vm"
 	vm.Namespace = ns1
-	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: "SSHKey", Name: "fresh"}
+	vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{APIGroup: ptr(ironcorev1alpha1.SSHKeyAPIGroup), Kind: str_sshkey_resolve_test_sshKeyKind, Name: "fresh"}
 
 	r := fakeReconciler(newSSHKey(ns1, "fresh", "", ""))
 	if _, _, err := r.resolveSSHKeyResource(context.Background(), vm); err == nil {

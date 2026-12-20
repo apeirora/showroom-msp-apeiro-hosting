@@ -15,12 +15,24 @@ import (
 	"github.com/apeirora/showroom-msp-apeiro-hosting/internal/secretpolicy"
 )
 
+const (
+	str_shoot_reference_test_tenantStr = "tenant"
+)
+const (
+	str_shoot_reference_test_ironCoreShootKind  = "IronCoreShoot"
+	str_shoot_reference_test_openStackShootKind = "OpenStackShoot"
+	str_shoot_reference_test_configStr          = "config"
+	str_shoot_reference_test_dnsStr             = "dns"
+	str_shoot_reference_test_gardenStr          = "garden"
+	str_shoot_reference_test_infraStr           = "infra"
+	str_shoot_reference_test_testStr            = "test"
+)
 const testGardenNamespace = "garden-dev"
 
 const shootManifestHeader = "apiVersion: core.gardener.cloud/v1beta1\nkind: Shoot\n"
 
 func TestShootRejectsUnapprovedReferencesBeforeGardener(t *testing.T) {
-	for _, kind := range []string{"OpenStackShoot", "IronCoreShoot"} {
+	for _, kind := range []string{str_shoot_reference_test_openStackShootKind, str_shoot_reference_test_ironCoreShootKind} {
 		for _, spec := range []string{
 			"spec:\n  credentialsBindingName: other\n",
 			"spec:\n  secretBindingName: other\n",
@@ -37,24 +49,24 @@ func TestShootRejectsUnapprovedReferencesBeforeGardener(t *testing.T) {
 				_ = api.AddToScheme(scheme)
 				var sh FlavorShoot
 				newShoot := func() FlavorShoot { return &api.OpenStackShoot{} }
-				if kind == "IronCoreShoot" {
+				if kind == str_shoot_reference_test_ironCoreShootKind {
 					newShoot = func() FlavorShoot { return &api.IronCoreShoot{} }
 				}
 				sh = newShoot()
-				sh.SetName("test")
-				sh.SetNamespace("tenant")
+				sh.SetName(str_shoot_reference_test_testStr)
+				sh.SetNamespace(str_shoot_reference_test_tenantStr)
 				switch v := sh.(type) {
 				case *api.OpenStackShoot:
 					v.Spec = shootManifestHeader + spec
 				case *api.IronCoreShoot:
 					v.Spec = shootManifestHeader + spec
 				}
-				secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "garden", Namespace: "tenant"}, Data: map[string][]byte{"kubeconfig": []byte("config")}}
+				secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: str_shoot_reference_test_gardenStr, Namespace: str_shoot_reference_test_tenantStr}, Data: map[string][]byte{kubeconfigKey: []byte(str_shoot_reference_test_configStr)}}
 				c := fake.NewClientBuilder().WithScheme(scheme).WithStatusSubresource(sh).WithObjects(sh, secret).Build()
 				spy := &shootSecretSpy{Client: c}
 				calls := 0
-				r := &ShootReconciler{Client: spy, Scheme: scheme, New: newShoot, KindName: kind, SCPCName: "config",
-					KubeconfigSource: KubeconfigSourceGlobal, GlobalKubeconfigSecretName: "garden", GlobalKubeconfigSecretNamespace: "tenant",
+				r := &ShootReconciler{Client: spy, Scheme: scheme, New: newShoot, KindName: kind, SCPCName: str_shoot_reference_test_configStr,
+					KubeconfigSource: KubeconfigSourceGlobal, GlobalKubeconfigSecretName: str_shoot_reference_test_gardenStr, GlobalKubeconfigSecretNamespace: str_shoot_reference_test_tenantStr,
 					defaults:    &flavorDefaults{targetNamespace: testGardenNamespace},
 					NewGardener: func([]byte, string) (Gardener, error) { calls++; return newFakeGardener(), nil },
 				}
@@ -99,18 +111,18 @@ func TestShootReferencePolicyAtCreateBoundary(t *testing.T) {
 		wantOK     bool
 	}{
 		{name: "approved", spec: "spec:\n  credentialsBindingName: infra\n  dns:\n    providers:\n    - secretName: dns\n", entries: []secretpolicy.Entry{
-			{Namespace: testGardenNamespace, Name: "infra", Purpose: secretpolicy.GardenerCredentialBinding},
-			{Namespace: testGardenNamespace, Name: "dns", Purpose: secretpolicy.GardenerDNS},
+			{Namespace: testGardenNamespace, Name: str_shoot_reference_test_infraStr, Purpose: secretpolicy.GardenerCredentialBinding},
+			{Namespace: testGardenNamespace, Name: str_shoot_reference_test_dnsStr, Purpose: secretpolicy.GardenerDNS},
 		}, wantOK: true},
-		{name: "legacy approved", spec: "spec:\n  secretBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: "infra", Purpose: secretpolicy.GardenerSecretBinding}}, wantOK: true},
-		{name: "wrong namespace", spec: "spec:\n  credentialsBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: "tenant", Name: "infra", Purpose: secretpolicy.GardenerCredentialBinding}}},
-		{name: "wrong purpose", spec: "spec:\n  secretBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: "infra", Purpose: secretpolicy.GardenerCredentialBinding}}},
-		{name: "second DNS denied", spec: "spec:\n  dns:\n    providers:\n    - secretName: dns\n    - secretName: other\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: "dns", Purpose: secretpolicy.GardenerDNS}}},
+		{name: "legacy approved", spec: "spec:\n  secretBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: str_shoot_reference_test_infraStr, Purpose: secretpolicy.GardenerSecretBinding}}, wantOK: true},
+		{name: "wrong namespace", spec: "spec:\n  credentialsBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: str_shoot_reference_test_tenantStr, Name: str_shoot_reference_test_infraStr, Purpose: secretpolicy.GardenerCredentialBinding}}},
+		{name: "wrong purpose", spec: "spec:\n  secretBindingName: infra\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: str_shoot_reference_test_infraStr, Purpose: secretpolicy.GardenerCredentialBinding}}},
+		{name: "second DNS denied", spec: "spec:\n  dns:\n    providers:\n    - secretName: dns\n    - secretName: other\n", entries: []secretpolicy.Entry{{Namespace: testGardenNamespace, Name: str_shoot_reference_test_dnsStr, Purpose: secretpolicy.GardenerDNS}}},
 		{name: "empty binding denied", spec: "spec:\n  credentialsBindingName: ''\n"},
 		{name: "no refs", spec: "spec:\n  region: custom\n", wantOK: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			sh := &api.OpenStackShoot{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: "tenant"}, Spec: shootManifestHeader + tc.spec}
+			sh := &api.OpenStackShoot{ObjectMeta: metav1.ObjectMeta{Name: str_shoot_reference_test_testStr, Namespace: str_shoot_reference_test_tenantStr}, Spec: shootManifestHeader + tc.spec}
 			r := &ShootReconciler{SecretPolicy: secretpolicy.Policy{Allowlist: tc.entries}, defaults: &flavorDefaults{targetNamespace: testGardenNamespace}}
 			g := newFakeGardener()
 			err := r.createShoot(context.Background(), g, sh, "remote")
@@ -133,13 +145,13 @@ func TestShootApprovedReferencesThroughReconcile(t *testing.T) {
 	scheme := runtime.NewScheme()
 	_ = corev1.AddToScheme(scheme)
 	_ = api.AddToScheme(scheme)
-	sh := &api.IronCoreShoot{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: "tenant"}, Spec: shootManifestHeader + "metadata:\n  namespace: ignored\nspec:\n  credentialsBindingName: ironcore-infra\n  dns:\n    providers:\n    - credentialsRef:\n        apiVersion: v1\n        kind: Secret\n        name: designate-dns\n"}
-	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "garden", Namespace: "tenant"}, Data: map[string][]byte{"kubeconfig": []byte("config")}}
+	sh := &api.IronCoreShoot{ObjectMeta: metav1.ObjectMeta{Name: str_shoot_reference_test_testStr, Namespace: str_shoot_reference_test_tenantStr}, Spec: shootManifestHeader + "metadata:\n  namespace: ignored\nspec:\n  credentialsBindingName: ironcore-infra\n  dns:\n    providers:\n    - credentialsRef:\n        apiVersion: v1\n        kind: Secret\n        name: designate-dns\n"}
+	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: str_shoot_reference_test_gardenStr, Namespace: str_shoot_reference_test_tenantStr}, Data: map[string][]byte{kubeconfigKey: []byte(str_shoot_reference_test_configStr)}}
 	c := fake.NewClientBuilder().WithScheme(scheme).WithStatusSubresource(sh).WithObjects(sh, secret).Build()
 	g := newFakeGardener()
 	calls := 0
-	r := &ShootReconciler{Client: c, Scheme: scheme, KindName: "IronCoreShoot", SCPCName: "config", New: func() FlavorShoot { return &api.IronCoreShoot{} },
-		KubeconfigSource: KubeconfigSourceGlobal, GlobalKubeconfigSecretName: "garden", GlobalKubeconfigSecretNamespace: "tenant",
+	r := &ShootReconciler{Client: c, Scheme: scheme, KindName: str_shoot_reference_test_ironCoreShootKind, SCPCName: str_shoot_reference_test_configStr, New: func() FlavorShoot { return &api.IronCoreShoot{} },
+		KubeconfigSource: KubeconfigSourceGlobal, GlobalKubeconfigSecretName: str_shoot_reference_test_gardenStr, GlobalKubeconfigSecretNamespace: str_shoot_reference_test_tenantStr,
 		NewGardener: func([]byte, string) (Gardener, error) { calls++; return g, nil }, defaults: &flavorDefaults{targetNamespace: testGardenNamespace},
 		SecretPolicy: secretpolicy.Policy{Allowlist: []secretpolicy.Entry{
 			{Namespace: testGardenNamespace, Name: "ironcore-infra", Purpose: secretpolicy.GardenerCredentialBinding},
@@ -162,8 +174,8 @@ func TestShootApprovedReferencesThroughReconcile(t *testing.T) {
 
 func TestDNSCredentialsRefPolicy(t *testing.T) {
 	r := &ShootReconciler{defaults: &flavorDefaults{targetNamespace: testGardenNamespace}, SecretPolicy: secretpolicy.Policy{Allowlist: []secretpolicy.Entry{
-		{Namespace: testGardenNamespace, Name: "dns", Purpose: secretpolicy.GardenerDNS},
-		{Namespace: "approved-dns", Name: "dns", Purpose: secretpolicy.GardenerDNS},
+		{Namespace: testGardenNamespace, Name: str_shoot_reference_test_dnsStr, Purpose: secretpolicy.GardenerDNS},
+		{Namespace: "approved-dns", Name: str_shoot_reference_test_dnsStr, Purpose: secretpolicy.GardenerDNS},
 	}}}
 	for _, tc := range []struct {
 		name, fields string

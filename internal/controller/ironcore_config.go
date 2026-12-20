@@ -9,6 +9,25 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
+const str_ironcore_config_versionKey = "version"
+const str_ironcore_config_typeKey = "type"
+const (
+	str_ironcore_config_regionKey = "region"
+)
+const (
+	str_ironcore_config_networkingKey = "networking"
+)
+const str_ironcore_config_stringStr = "string"
+const str_ironcore_config_cloudProfileKey = "cloudProfile"
+const (
+	str_ironcore_config_annotationsKey = "annotations"
+	str_ironcore_config_apiVersionKey  = "apiVersion"
+	str_ironcore_config_defaultStr     = "default"
+	str_ironcore_config_metadataKey    = "metadata"
+	str_ironcore_config_nameKey        = "name"
+	str_ironcore_config_namespaceKey   = "namespace"
+)
+
 // IronCoreConfig is the chart's scpc.ironcore contract. ShootSpec is the complete
 // Gardener Shoot spec, so extension settings need no new operator flags.
 type IronCoreConfig struct {
@@ -42,7 +61,7 @@ func ConfigureIronCoreManifest(data []byte) ([]byte, error) {
 	if err := unstructured.SetNestedSlice(cfg.ShootSpec, []interface{}{worker}, "provider", "workers"); err != nil {
 		return nil, err
 	}
-	shootBytes, err := json.Marshal(map[string]interface{}{"apiVersion": "core.gardener.cloud/v1beta1", "kind": "Shoot", "metadata": map[string]interface{}{"annotations": cfg.ShootAnnotations}, "spec": cfg.ShootSpec})
+	shootBytes, err := json.Marshal(map[string]interface{}{str_ironcore_config_apiVersionKey: "core.gardener.cloud/v1beta1", "kind": "Shoot", str_ironcore_config_metadataKey: map[string]interface{}{str_ironcore_config_annotationsKey: cfg.ShootAnnotations}, "spec": cfg.ShootSpec})
 	if err != nil {
 		return nil, err
 	}
@@ -62,7 +81,7 @@ func ConfigureIronCoreManifest(data []byte) ([]byte, error) {
 			return nil, err
 		}
 	}
-	if err := unstructured.SetNestedField(obj, cfg.ProjectNamespace, "spec", "target", "namespace"); err != nil {
+	if err := unstructured.SetNestedField(obj, cfg.ProjectNamespace, "spec", "target", str_ironcore_config_namespaceKey); err != nil {
 		return nil, err
 	}
 	if err := unstructured.SetNestedSlice(obj, inputs, "spec", "inputs"); err != nil {
@@ -132,13 +151,13 @@ func (cfg *IronCoreConfig) validate() (map[string]interface{}, []string, error) 
 	if !strings.HasPrefix(cfg.ProjectNamespace, "garden-") || len(cfg.ProjectNamespace) <= len("garden-") {
 		return nil, nil, fmt.Errorf("scpc.ironcore.projectNamespace must be a Garden project namespace (garden-<project>)")
 	}
-	for _, path := range [][]string{{"cloudProfile", "name"}, {"credentialsBindingName"}, {"region"}, {"kubernetes", "version"}, {"networking", "type"}, {"networking", "nodes"}, {"networking", "pods"}, {"networking", "services"}} {
+	for _, path := range [][]string{{str_ironcore_config_cloudProfileKey, str_ironcore_config_nameKey}, {"credentialsBindingName"}, {str_ironcore_config_regionKey}, {"kubernetes", str_ironcore_config_versionKey}, {str_ironcore_config_networkingKey, str_ironcore_config_typeKey}, {str_ironcore_config_networkingKey, "nodes"}, {str_ironcore_config_networkingKey, "pods"}, {str_ironcore_config_networkingKey, "services"}} {
 		value, _, err := unstructured.NestedString(cfg.ShootSpec, path...)
 		if err != nil || strings.TrimSpace(value) == "" {
 			return nil, nil, fmt.Errorf("scpc.ironcore.shootSpec.%s is required", strings.Join(path, "."))
 		}
 	}
-	provider, _, _ := unstructured.NestedString(cfg.ShootSpec, "provider", "type")
+	provider, _, _ := unstructured.NestedString(cfg.ShootSpec, "provider", str_ironcore_config_typeKey)
 	if provider != "ironcore" {
 		return nil, nil, fmt.Errorf("scpc.ironcore.shootSpec.provider.type must be ironcore")
 	}
@@ -150,7 +169,7 @@ func (cfg *IronCoreConfig) validate() (map[string]interface{}, []string, error) 
 	if !ok {
 		return nil, nil, fmt.Errorf("scpc.ironcore.shootSpec.provider.workers[0] must be an object")
 	}
-	for _, path := range [][]string{{"name"}, {"machine", "image", "name"}, {"machine", "image", "version"}, {"volume", "type"}, {"volume", "size"}} {
+	for _, path := range [][]string{{str_ironcore_config_nameKey}, {"machine", "image", str_ironcore_config_nameKey}, {"machine", "image", str_ironcore_config_versionKey}, {"volume", str_ironcore_config_typeKey}, {"volume", "size"}} {
 		value, _, err := unstructured.NestedString(worker, path...)
 		if err != nil || strings.TrimSpace(value) == "" {
 			return nil, nil, fmt.Errorf("scpc.ironcore.shootSpec.provider.workers[0].%s is required", strings.Join(path, "."))
@@ -174,44 +193,44 @@ func (cfg *IronCoreConfig) configureInputs(worker map[string]interface{}, zones 
 		name string
 		path []string
 	}{
-		{"cloudProfile", []string{"cloudProfile", "name"}},
-		{"region", []string{"region"}},
-		{"k8sVersion", []string{"kubernetes", "version"}},
+		{str_ironcore_config_cloudProfileKey, []string{str_ironcore_config_cloudProfileKey, str_ironcore_config_nameKey}},
+		{str_ironcore_config_regionKey, []string{str_ironcore_config_regionKey}},
+		{"k8sVersion", []string{"kubernetes", str_ironcore_config_versionKey}},
 	} {
 		value, _, _ := unstructured.NestedString(cfg.ShootSpec, input.path...)
-		inputs = append(inputs, map[string]interface{}{"name": input.name, "type": "string", "default": value})
+		inputs = append(inputs, map[string]interface{}{str_ironcore_config_nameKey: input.name, str_ironcore_config_typeKey: str_ironcore_config_stringStr, str_ironcore_config_defaultStr: value})
 		if err := unstructured.SetNestedField(cfg.ShootSpec, "{{ .Inputs."+input.name+" }}", input.path...); err != nil {
 			return nil, err
 		}
 	}
-	imageName, _, _ := unstructured.NestedString(worker, "machine", "image", "name")
-	inputs = append(inputs, map[string]interface{}{"name": "machineImage", "type": "string", "default": imageName})
-	if err := unstructured.SetNestedField(worker, "{{ .Inputs.machineImage }}", "machine", "image", "name"); err != nil {
+	imageName, _, _ := unstructured.NestedString(worker, "machine", "image", str_ironcore_config_nameKey)
+	inputs = append(inputs, map[string]interface{}{str_ironcore_config_nameKey: "machineImage", str_ironcore_config_typeKey: str_ironcore_config_stringStr, str_ironcore_config_defaultStr: imageName})
+	if err := unstructured.SetNestedField(worker, "{{ .Inputs.machineImage }}", "machine", "image", str_ironcore_config_nameKey); err != nil {
 		return nil, err
 	}
 	if len(zones) == 1 {
-		inputs = append(inputs, map[string]interface{}{"name": "zone", "type": "string", "default": zones[0]})
+		inputs = append(inputs, map[string]interface{}{str_ironcore_config_nameKey: "zone", str_ironcore_config_typeKey: str_ironcore_config_stringStr, str_ironcore_config_defaultStr: zones[0]})
 		if err := unstructured.SetNestedStringSlice(worker, []string{"{{ .Inputs.zone }}"}, "zones"); err != nil {
 			return nil, err
 		}
 	}
-	machineType, _, _ := unstructured.NestedString(worker, "machine", "type")
+	machineType, _, _ := unstructured.NestedString(worker, "machine", str_ironcore_config_typeKey)
 	if machineType == "" && len(cfg.Profiles) == 0 {
 		return nil, fmt.Errorf("scpc.ironcore requires worker machine.type or profiles")
 	}
 	if len(cfg.Profiles) > 0 {
 		for _, profile := range cfg.Profiles {
-			for _, key := range []string{"name", "cpu", "memory"} {
+			for _, key := range []string{str_ironcore_config_nameKey, "cpu", "memory"} {
 				if v, ok := profile[key].(string); !ok || strings.TrimSpace(v) == "" {
 					return nil, fmt.Errorf("scpc.ironcore.profiles requires string %s", key)
 				}
 			}
 		}
-		inputs = append(inputs, map[string]interface{}{"name": "machineType", "from": "profile"})
+		inputs = append(inputs, map[string]interface{}{str_ironcore_config_nameKey: "machineType", "from": "profile"})
 	} else {
-		inputs = append(inputs, map[string]interface{}{"name": "machineType", "type": "string", "default": machineType})
+		inputs = append(inputs, map[string]interface{}{str_ironcore_config_nameKey: "machineType", str_ironcore_config_typeKey: str_ironcore_config_stringStr, str_ironcore_config_defaultStr: machineType})
 	}
-	if err := unstructured.SetNestedField(worker, "{{ .Inputs.machineType }}", "machine", "type"); err != nil {
+	if err := unstructured.SetNestedField(worker, "{{ .Inputs.machineType }}", "machine", str_ironcore_config_typeKey); err != nil {
 		return nil, err
 	}
 	return inputs, nil

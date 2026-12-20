@@ -13,6 +13,13 @@ import (
 	"k8s.io/client-go/rest"
 )
 
+const (
+	str_adoption_client_test_annotationsKey = "annotations"
+	str_adoption_client_test_apiVersionKey  = "apiVersion"
+	str_adoption_client_test_metadataKey    = "metadata"
+	str_adoption_client_test_nameKey        = "name"
+)
+
 func TestGardenerAdoptionPatchPreconditions(t *testing.T) {
 	for _, conflict := range []bool{false, true} {
 		calls := 0
@@ -25,11 +32,11 @@ func TestGardenerAdoptionPatchPreconditions(t *testing.T) {
 			if err := json.NewDecoder(r.Body).Decode(&patch); err != nil {
 				t.Error(err)
 			}
-			metadata := patch["metadata"].(map[string]any)
+			metadata := patch[str_adoption_client_test_metadataKey].(map[string]any)
 			if metadata["uid"] != "pinned" || metadata["resourceVersion"] != "7" {
 				t.Error("missing identity preconditions")
 			}
-			annotations := metadata["annotations"].(map[string]any)
+			annotations := metadata[str_adoption_client_test_annotationsKey].(map[string]any)
 			if annotations[shootOwnerAnnotation] != "tenant/cr" || annotations[legacyShootOwnerAnnotation] != nil {
 				t.Error("ownership patch differs")
 			}

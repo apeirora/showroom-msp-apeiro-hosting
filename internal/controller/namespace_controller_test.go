@@ -32,6 +32,10 @@ import (
 	apeirov1alpha1 "github.com/apeirora/showroom-msp-apeiro-hosting/api/v1alpha1"
 )
 
+const (
+	str_namespace_controller_test_namespaceKey = "namespace"
+)
+
 var _ = Describe("Namespace Controller", func() {
 	ctx := context.Background()
 
@@ -171,7 +175,7 @@ var _ = Describe("Namespace Controller", func() {
 			// The flavor's provider CR is applied locally into the account
 			// namespace; the operator reaches the garden itself, so the ensured
 			// SCPC carries no garden kubeconfig ref.
-			targetNS, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", "namespace")
+			targetNS, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", str_namespace_controller_test_namespaceKey)
 			Expect(targetNS).To(BeEmpty())
 			_, hasRef, _ := unstructured.NestedMap(scpc.Object, "spec", "target", "kubeconfigSecretRef")
 			Expect(hasRef).To(BeFalse())
@@ -241,12 +245,12 @@ var _ = Describe("Namespace Controller", func() {
 		for _, flavor := range flavors {
 			scpc, err := getSCPC(name, flavor.scpcName)
 			Expect(err).NotTo(HaveOccurred())
-			for _, field := range []string{"namespace", "kcpAccount", "kubeconfigSecretRef"} {
+			for _, field := range []string{str_namespace_controller_test_namespaceKey, "kcpAccount", "kubeconfigSecretRef"} {
 				_, found, err := unstructured.NestedFieldNoCopy(scpc.Object, "spec", "target", field)
 				Expect(err).NotTo(HaveOccurred())
 				Expect(found).To(BeFalse())
 			}
-			namespace, _, err := unstructured.NestedString(scpc.Object, "spec", "kubeconfigSource", "secretRef", "namespace")
+			namespace, _, err := unstructured.NestedString(scpc.Object, "spec", "kubeconfigSource", "secretRef", str_namespace_controller_test_namespaceKey)
 			Expect(err).NotTo(HaveOccurred())
 			Expect(namespace).To(Equal("default"))
 		}

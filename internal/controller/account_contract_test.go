@@ -12,6 +12,21 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
+const (
+	str_account_contract_test_uidKey = "uid"
+)
+const (
+	str_account_contract_test_statusKey = "status"
+)
+const str_account_contract_test_kindKey = "kind"
+const (
+	str_account_contract_test_annotationsKey = "annotations"
+	str_account_contract_test_apiVersionKey  = "apiVersion"
+	str_account_contract_test_metadataKey    = "metadata"
+	str_account_contract_test_nameKey        = "name"
+	str_account_contract_test_showroomGroup  = "showroom.apeirora.eu"
+)
+
 func TestAccountContractVersions(t *testing.T) {
 	for _, version := range []string{"", "0", "-1", "invalid", "1", "2"} {
 		obj := &unstructured.Unstructured{}
@@ -28,8 +43,8 @@ func TestAccountContractUsesOnlyTheBoundSchemaUID(t *testing.T) {
 	schemaGVK := schema.GroupVersionKind{Group: "apis.kcp.io", Version: "v1alpha1", Kind: "APIResourceSchema"}
 	crdGVK := schema.GroupVersionKind{Group: "apiextensions.k8s.io", Version: "v1", Kind: "CustomResourceDefinition"}
 	for _, matching := range []bool{true, false} {
-		binding := &unstructured.Unstructured{Object: map[string]any{"apiVersion": bindingGVK.GroupVersion().String(), "kind": bindingGVK.Kind, "metadata": map[string]any{"name": "core", "uid": "binding-uid"}, "status": map[string]any{"phase": "Bound", "conditions": []any{map[string]any{"type": "InitialBindingCompleted", "status": "True"}, map[string]any{"type": "BindingUpToDate", "status": "True"}}, "boundResources": []any{map[string]any{"group": "showroom.apeirora.eu", "resource": accountContractResource, "schema": map[string]any{"name": "core-schema", "UID": "schema-uid", "identityHash": "core-identity"}}}}}}
-		obj := &unstructured.Unstructured{Object: map[string]any{"apiVersion": schemaGVK.GroupVersion().String(), "kind": schemaGVK.Kind, "metadata": map[string]any{"name": "core-schema", "uid": "schema-uid", "annotations": map[string]any{accountContractAnnotation: "1"}}, "spec": map[string]any{"group": "showroom.apeirora.eu", "names": map[string]any{"plural": accountContractResource}}}}
+		binding := &unstructured.Unstructured{Object: map[string]any{str_account_contract_test_apiVersionKey: bindingGVK.GroupVersion().String(), str_account_contract_test_kindKey: bindingGVK.Kind, str_account_contract_test_metadataKey: map[string]any{str_account_contract_test_nameKey: "core", str_account_contract_test_uidKey: "binding-uid"}, str_account_contract_test_statusKey: map[string]any{"phase": "Bound", "conditions": []any{map[string]any{"type": "InitialBindingCompleted", str_account_contract_test_statusKey: "True"}, map[string]any{"type": "BindingUpToDate", str_account_contract_test_statusKey: "True"}}, "boundResources": []any{map[string]any{"group": str_account_contract_test_showroomGroup, "resource": accountContractResource, "schema": map[string]any{str_account_contract_test_nameKey: "core-schema", "UID": "schema-uid", "identityHash": "core-identity"}}}}}}
+		obj := &unstructured.Unstructured{Object: map[string]any{str_account_contract_test_apiVersionKey: schemaGVK.GroupVersion().String(), str_account_contract_test_kindKey: schemaGVK.Kind, str_account_contract_test_metadataKey: map[string]any{str_account_contract_test_nameKey: "core-schema", str_account_contract_test_uidKey: "schema-uid", str_account_contract_test_annotationsKey: map[string]any{accountContractAnnotation: "1"}}, "spec": map[string]any{"group": str_account_contract_test_showroomGroup, "names": map[string]any{"plural": accountContractResource}}}}
 		if !matching {
 			obj.SetUID("replacement")
 		}

@@ -26,6 +26,11 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
+const (
+	str_scpc_namespaceKey  = "namespace"
+	str_scpc_showroomGroup = "showroom.apeirora.eu"
+)
+
 // The SCPC skeletons materialised for each account namespace, one per flavor.
 // The renderer rewrites metadata.name/namespace and target.kubeconfigSecretRef.
 // The remaining body (inputs, profiles, readiness, kubeconfigSource) stays as
@@ -69,7 +74,7 @@ var (
 )
 
 var scpcGVK = schema.GroupVersionKind{
-	Group: "showroom.apeirora.eu", Version: "v1alpha1", Kind: "SimpleClusterProviderConfig",
+	Group: str_scpc_showroomGroup, Version: "v1alpha1", Kind: "SimpleClusterProviderConfig",
 }
 
 // OpenStackSCPCName / IronCoreSCPCName expose the per-flavor SCPC names to the
@@ -146,9 +151,9 @@ func renderSCPC(f flavor, namespace string) (*unstructured.Unstructured, error) 
 
 	// Account is the only child destination. The provider still owns the physical projection.
 	unstructured.RemoveNestedField(scpc.Object, "spec", "target", "kubeconfigSecretRef")
-	unstructured.RemoveNestedField(scpc.Object, "spec", "target", "namespace")
+	unstructured.RemoveNestedField(scpc.Object, "spec", "target", str_scpc_namespaceKey)
 	unstructured.RemoveNestedField(scpc.Object, "spec", "target", "kcpAccount")
-	if err := unstructured.SetNestedField(scpc.Object, corev1.NamespaceDefault, "spec", "kubeconfigSource", "secretRef", "namespace"); err != nil {
+	if err := unstructured.SetNestedField(scpc.Object, corev1.NamespaceDefault, "spec", "kubeconfigSource", "secretRef", str_scpc_namespaceKey); err != nil {
 		return nil, err
 	}
 	return scpc, nil

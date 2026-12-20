@@ -41,6 +41,15 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
+const (
+	str_gardener_annotationsKey = "annotations"
+	str_gardener_apiVersionKey  = "apiVersion"
+	str_gardener_metadataKey    = "metadata"
+	str_gardener_nameKey        = "name"
+	str_gardener_namespaceKey   = "namespace"
+	str_gardener_trueStr        = "true"
+)
+
 // Gardener manages the provider-owned Shoots on the target Gardener. It is an
 // interface so tests can substitute a fake.
 type Gardener interface {
@@ -121,10 +130,10 @@ func (g *gardenerClient) deleteShoot(ctx context.Context, name, expectedUID stri
 	if expectedUID != "" && string(live.GetUID()) != expectedUID {
 		return false, fmt.Errorf("Gardener Shoot UID differs from adopted identity")
 	}
-	if live.GetAnnotations()[shootDeletionConfirmation] != "true" {
-		patch, err := json.Marshal(map[string]any{"metadata": map[string]any{
+	if live.GetAnnotations()[shootDeletionConfirmation] != str_gardener_trueStr {
+		patch, err := json.Marshal(map[string]any{str_gardener_metadataKey: map[string]any{
 			"uid": string(live.GetUID()), "resourceVersion": live.GetResourceVersion(),
-			"annotations": map[string]string{shootDeletionConfirmation: "true"},
+			str_gardener_annotationsKey: map[string]string{shootDeletionConfirmation: str_gardener_trueStr},
 		}})
 		if err != nil {
 			return false, err
@@ -144,9 +153,9 @@ func (g *gardenerClient) deleteShoot(ctx context.Context, name, expectedUID stri
 
 func (g *gardenerClient) AdminKubeconfig(ctx context.Context, name string, validity time.Duration) ([]byte, time.Time, error) {
 	body, err := json.Marshal(map[string]interface{}{
-		"apiVersion": "authentication.gardener.cloud/v1alpha1",
-		"kind":       "AdminKubeconfigRequest",
-		"spec":       map[string]interface{}{"expirationSeconds": int64(validity.Seconds())},
+		str_gardener_apiVersionKey: "authentication.gardener.cloud/v1alpha1",
+		"kind":                     "AdminKubeconfigRequest",
+		"spec":                     map[string]interface{}{"expirationSeconds": int64(validity.Seconds())},
 	})
 	if err != nil {
 		return nil, time.Time{}, err
@@ -222,7 +231,7 @@ func parseFlavorDefaults(manifest []byte) (*flavorDefaults, error) {
 	}
 	scpc := &unstructured.Unstructured{Object: obj}
 
-	targetNS, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", "namespace")
+	targetNS, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", str_gardener_namespaceKey)
 	// The garden project namespace is deployment-specific; the value in the
 	// embedded OpenStack skeleton is only a placeholder. IronCore uses its
 	// explicit per-flavor configuration.
@@ -238,7 +247,7 @@ func parseFlavorDefaults(manifest []byte) (*flavorDefaults, error) {
 		return nil, fmt.Errorf("embedded SCPC manifest has no spec.resources (err: %v)", err)
 	}
 	first, ok := resources[0].(map[string]interface{})
-	if !ok || first["name"] != "shoot" {
+	if !ok || first[str_gardener_nameKey] != "shoot" {
 		return nil, fmt.Errorf("embedded SCPC manifest: first resource is not %q", "shoot")
 	}
 	tmpl, _ := first["template"].(string)
@@ -253,7 +262,7 @@ func parseFlavorDefaults(manifest []byte) (*flavorDefaults, error) {
 		if !ok {
 			continue
 		}
-		name, _ := in["name"].(string)
+		name, _ := in[str_gardener_nameKey].(string)
 		if name == "" {
 			continue
 		}
@@ -283,7 +292,7 @@ func smallestProfile(scpc *unstructured.Unstructured) string {
 	if !ok {
 		return ""
 	}
-	name, _ := p["name"].(string)
+	name, _ := p[str_gardener_nameKey].(string)
 	return name
 }
 
@@ -309,9 +318,9 @@ func renderShootManifest(defaults *flavorDefaults, namespace, name string, minNo
 	ctxData := map[string]interface{}{
 		"Inputs": defaults.inputs,
 		"SC": map[string]interface{}{
-			"namespace": namespace,
-			"name":      name,
-			"workers":   map[string]interface{}{"min": minNodes, "max": maxNodes},
+			str_gardener_namespaceKey: namespace,
+			str_gardener_nameKey:      name,
+			"workers":                 map[string]interface{}{"min": minNodes, "max": maxNodes},
 		},
 	}
 	var buf bytes.Buffer

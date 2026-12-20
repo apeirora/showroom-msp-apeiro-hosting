@@ -10,6 +10,13 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 )
 
+const (
+	str_adoption_ironCoreShootKind  = "IronCoreShoot"
+	str_adoption_openStackShootKind = "OpenStackShoot"
+	str_adoption_annotationsKey     = "annotations"
+	str_adoption_metadataKey        = "metadata"
+)
+
 // AdoptShootUIDAnnotation pins a migration to an existing Gardener Shoot.
 // Keep this annotation to prevent creation if that Shoot disappears.
 const AdoptShootUIDAnnotation = "apeiro.eu/adopt-shoot-uid"
@@ -26,7 +33,7 @@ func (r *ShootReconciler) validateAdoption(sh FlavorShoot, live *unstructured.Un
 	if expected == "" {
 		return nil
 	}
-	if r.KindName != "IronCoreShoot" && r.KindName != "OpenStackShoot" {
+	if r.KindName != str_adoption_ironCoreShootKind && r.KindName != str_adoption_openStackShootKind {
 		return fmt.Errorf("shoot adoption supports only IronCoreShoot and OpenStackShoot")
 	}
 	if string(live.GetUID()) != expected || live.GetNamespace() != r.defaults.targetNamespace ||
@@ -64,9 +71,9 @@ func (g *gardenerClient) AdoptShoot(ctx context.Context, live *unstructured.Unst
 	if live.GetUID() == "" || live.GetResourceVersion() == "" {
 		return fmt.Errorf("shoot adoption requires UID and resourceVersion")
 	}
-	patch, err := json.Marshal(map[string]any{"metadata": map[string]any{
+	patch, err := json.Marshal(map[string]any{str_adoption_metadataKey: map[string]any{
 		"uid": string(live.GetUID()), "resourceVersion": live.GetResourceVersion(),
-		"annotations": map[string]any{shootOwnerAnnotation: owner, legacyShootOwnerAnnotation: nil},
+		str_adoption_annotationsKey: map[string]any{shootOwnerAnnotation: owner, legacyShootOwnerAnnotation: nil},
 	}})
 	if err != nil {
 		return err

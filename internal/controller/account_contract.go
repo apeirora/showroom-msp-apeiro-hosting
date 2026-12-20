@@ -14,6 +14,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
+const (
+	str_account_contract_nameKey       = "name"
+	str_account_contract_showroomGroup = "showroom.apeirora.eu"
+)
 const accountContractAnnotation = "showroom.apeirora.eu/account-resource-contract"
 const accountContractCondition corev1.NamespaceConditionType = "HostingAccountContractReady"
 const accountContractResource = "simpleclusterproviderconfigs"
@@ -31,7 +35,7 @@ func contractVersion(obj *unstructured.Unstructured) error {
 func (r *NamespaceReconciler) accountContract(ctx context.Context) error {
 	crd := &unstructured.Unstructured{}
 	crd.SetGroupVersionKind(schema.GroupVersionKind{Group: "apiextensions.k8s.io", Version: "v1", Kind: "CustomResourceDefinition"})
-	err := r.Get(ctx, client.ObjectKey{Name: accountContractResource + ".showroom.apeirora.eu"}, crd)
+	err := r.Get(ctx, client.ObjectKey{Name: accountContractResource + "." + str_account_contract_showroomGroup}, crd)
 	if err == nil {
 		return contractVersion(crd)
 	}
@@ -70,10 +74,10 @@ func (r *NamespaceReconciler) accountContract(ctx context.Context) error {
 		resources, _, _ := unstructured.NestedSlice(binding.Object, "status", "boundResources")
 		for _, entry := range resources {
 			resource, ok := entry.(map[string]any)
-			if !ok || resource["group"] != "showroom.apeirora.eu" || resource["resource"] != accountContractResource {
+			if !ok || resource["group"] != str_account_contract_showroomGroup || resource["resource"] != accountContractResource {
 				continue
 			}
-			name, _, _ := unstructured.NestedString(resource, "schema", "name")
+			name, _, _ := unstructured.NestedString(resource, "schema", str_account_contract_nameKey)
 			identity, _, _ := unstructured.NestedString(resource, "schema", "identityHash")
 			uid, _, _ := unstructured.NestedString(resource, "schema", "UID")
 			if name == "" || identity == "" || uid == "" || (schemaName != "" && (schemaName != name || schemaUID != uid)) {
@@ -95,7 +99,7 @@ func (r *NamespaceReconciler) accountContract(ctx context.Context) error {
 	}
 	group, _, _ := unstructured.NestedString(apiSchema.Object, "spec", "group")
 	plural, _, _ := unstructured.NestedString(apiSchema.Object, "spec", "names", "plural")
-	if group != "showroom.apeirora.eu" || plural != accountContractResource {
+	if group != str_account_contract_showroomGroup || plural != accountContractResource {
 		return fmt.Errorf("bound SimpleClusterProviderConfig schema resource differs")
 	}
 	return contractVersion(apiSchema)
