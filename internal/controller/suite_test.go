@@ -36,6 +36,10 @@ import (
 	// +kubebuilder:scaffold:imports
 )
 
+const (
+	str_suite_test_configStr = "config"
+)
+
 // These tests use Ginkgo (BDD-style Go testing framework). Refer to
 // http://onsi.github.io/ginkgo/ to learn more about Ginkgo.
 
@@ -67,7 +71,7 @@ var _ = BeforeSuite(func() {
 	By("bootstrapping test environment")
 	testEnv = &envtest.Environment{
 		CRDDirectoryPaths: []string{
-			filepath.Join("..", "..", "config", "crd", "bases"),
+			filepath.Join("..", "..", str_suite_test_configStr, "crd", "bases"),
 			// simple-cluster CRDs (SCPC, SimpleCluster) the Shoot controller
 			// interacts with; snapshots from showroom-msp-simple-cluster.
 			filepath.Join("testdata"),

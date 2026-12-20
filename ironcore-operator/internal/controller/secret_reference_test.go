@@ -1,11 +1,5 @@
 package controller
 
-const testSSHKey = testSSHKey
-const testTenant = testTenant
-const testKey = testKey
-const testSshKey = testSshKey
-const testConfig = testConfig
-
 import (
 	"context"
 	"testing"
@@ -21,6 +15,19 @@ import (
 	api "github.com/apeirora/showroom-msp-apeiro-hosting/ironcore-operator/api/v1alpha1"
 )
 
+const str_secret_reference_test_kubeconfigStr = "kubeconfig"
+const (
+	str_secret_reference_test_sshKeyKind = "SSHKey"
+	str_secret_reference_test_secretKind = "Secret"
+)
+const (
+	testSSHKey = str_secret_reference_test_sshKeyKind
+	testTenant = "tenant"
+	testKey    = "key"
+	testSshKey = "sshkey"
+	testConfig = "config"
+)
+
 type referenceSpy struct {
 	client.Client
 	reads []client.ObjectKey
@@ -34,7 +41,7 @@ func (s *referenceSpy) Get(ctx context.Context, key client.ObjectKey, obj client
 }
 
 func TestVMRejectsForeignReferencesBeforeCredentialRead(t *testing.T) {
-	for _, kind := range []string{"kubeconfig", "Secret", testSSHKey} {
+	for _, kind := range []string{str_secret_reference_test_kubeconfigStr, str_secret_reference_test_secretKind, testSSHKey} {
 		for _, deleting := range []bool{false, true} {
 			t.Run(kind+map[bool]string{true: "/delete", false: "/create"}[deleting], func(t *testing.T) {
 				scheme := runtime.NewScheme()
@@ -42,7 +49,7 @@ func TestVMRejectsForeignReferencesBeforeCredentialRead(t *testing.T) {
 				_ = api.AddToScheme(scheme)
 				vm := &api.IronCoreVM{ObjectMeta: metav1.ObjectMeta{Name: "vm", Namespace: testTenant, Finalizers: []string{api.FinalizerName}}}
 				vm.Spec.IronCoreKubeconfig = corev1.SecretReference{Name: "credentials"}
-				if kind == "kubeconfig" {
+				if kind == str_secret_reference_test_kubeconfigStr {
 					vm.Spec.IronCoreKubeconfig.Namespace = "other"
 				} else {
 					vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{Name: testKey, Kind: kind, Namespace: ptr("other")}
@@ -112,7 +119,7 @@ func TestVMLocalSecretReferences(t *testing.T) {
 			spy := &referenceSpy{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(secret).Build()}
 			vm := &api.IronCoreVM{ObjectMeta: metav1.ObjectMeta{Name: "vm", Namespace: testTenant}}
 			vm.Spec.IronCoreKubeconfig = corev1.SecretReference{Name: testConfig}
-			vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{Name: testKey, Kind: "Secret", Namespace: ns}
+			vm.Spec.SSHKeyRef = &corev1.TypedObjectReference{Name: testKey, Kind: str_secret_reference_test_secretKind, Namespace: ns}
 			r := &IronCoreVMReconciler{Client: spy, Scheme: scheme}
 			ref, pub, err := r.ensureSSHKeypair(context.Background(), vm)
 			if err != nil {
@@ -133,7 +140,7 @@ func TestVMLocalKubeconfigNamespace(t *testing.T) {
 		t.Run(ns, func(t *testing.T) {
 			scheme := runtime.NewScheme()
 			_ = corev1.AddToScheme(scheme)
-			secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: testConfig, Namespace: testTenant}, Data: map[string][]byte{"kubeconfig": []byte("invalid")}}
+			secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: testConfig, Namespace: testTenant}, Data: map[string][]byte{str_secret_reference_test_kubeconfigStr: []byte("invalid")}}
 			spy := &referenceSpy{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(secret).Build()}
 			vm := &api.IronCoreVM{ObjectMeta: metav1.ObjectMeta{Name: "vm", Namespace: testTenant}}
 			vm.Spec.IronCoreKubeconfig = corev1.SecretReference{Name: testConfig, Namespace: ns}

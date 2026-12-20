@@ -13,6 +13,18 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
+const (
+	str_ironcore_config_test_ironCoreShootKind = "IronCoreShoot"
+	str_ironcore_config_test_maximumStr        = "maximum"
+	str_ironcore_config_test_nameKey           = "name"
+	str_ironcore_config_test_namespaceKey      = "namespace"
+	str_ironcore_config_test_testStr           = "test"
+	str_ironcore_config_test_typeKey           = "type"
+	str_ironcore_config_test_wdf4aStr          = "wdf4a"
+	str_ironcore_config_test_wdf4bStr          = "wdf4b"
+	str_ironcore_config_test_wdf4cStr          = "wdf4c"
+)
+
 func gardenDevConfig(t interface {
 	Helper()
 	Fatal(...interface{})
@@ -52,7 +64,7 @@ func TestIronCoreConfigurationRequired(t *testing.T) {
 }
 
 func TestIronCoreConfigurationMissingFields(t *testing.T) {
-	for _, path := range [][]string{{"cloudProfile", "name"}, {"credentialsBindingName"}, {"kubernetes", "version"}, {"region"}, {"networking", "pods"}} {
+	for _, path := range [][]string{{"cloudProfile", str_ironcore_config_test_nameKey}, {"credentialsBindingName"}, {"kubernetes", "version"}, {"region"}, {"networking", "pods"}} {
 		t.Run(strings.Join(path, "."), func(t *testing.T) {
 			var config IronCoreConfig
 			if err := yaml.Unmarshal(gardenDevConfig(t), &config); err != nil {
@@ -103,16 +115,16 @@ func checkGardenDevManifest(t *testing.T, data []byte) {
 		t.Fatal("DNS/certificate extensions lost")
 	}
 	providers, _, _ := unstructured.NestedSlice(shoot.Object, "spec", "dns", "providers")
-	if len(providers) != 1 || providers[0].(map[string]interface{})["type"] != "openstack-designate" {
+	if len(providers) != 1 || providers[0].(map[string]interface{})[str_ironcore_config_test_typeKey] != "openstack-designate" {
 		t.Fatal("DNS provider lost")
 	}
-	for _, key := range []string{"minimum", "maximum"} {
+	for _, key := range []string{"minimum", str_ironcore_config_test_maximumStr} {
 		got, _, err := unstructured.NestedInt64(worker, key)
 		if err != nil || got != 1 {
 			t.Fatalf("%s must be integer 1: %v (%v)", key, worker[key], err)
 		}
 	}
-	machine, _, _ := unstructured.NestedString(worker, "machine", "type")
+	machine, _, _ := unstructured.NestedString(worker, "machine", str_ironcore_config_test_typeKey)
 	if machine != "memory-intel1-1cpu" {
 		t.Fatal(machine)
 	}
@@ -121,14 +133,14 @@ func checkGardenDevManifest(t *testing.T, data []byte) {
 		t.Fatal(volume)
 	}
 	zones, _, _ := unstructured.NestedStringSlice(worker, "zones")
-	if len(zones) != 1 || zones[0] != "wdf4a" {
+	if len(zones) != 1 || zones[0] != str_ironcore_config_test_wdf4aStr {
 		t.Fatal(zones)
 	}
 	scpc, err := renderSCPC(flavor{scpcName: ironcoreSCPCName, manifest: manifest}, "account")
 	if err != nil {
 		t.Fatal(err)
 	}
-	target, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", "namespace")
+	target, _, _ := unstructured.NestedString(scpc.Object, "spec", "target", str_ironcore_config_test_namespaceKey)
 	if target != "" {
 		t.Fatal(target)
 	}
@@ -153,10 +165,10 @@ func TestIronCoreZonesFollowWorkerMaximum(t *testing.T) {
 		maxNodes int
 		want     []string
 	}{
-		{1, []string{"wdf4a"}},
-		{2, []string{"wdf4a", "wdf4b"}},
-		{3, []string{"wdf4a", "wdf4b", "wdf4c"}},
-		{4, []string{"wdf4a", "wdf4b", "wdf4c"}},
+		{1, []string{str_ironcore_config_test_wdf4aStr}},
+		{2, []string{str_ironcore_config_test_wdf4aStr, str_ironcore_config_test_wdf4bStr}},
+		{3, []string{str_ironcore_config_test_wdf4aStr, str_ironcore_config_test_wdf4bStr, str_ironcore_config_test_wdf4cStr}},
+		{4, []string{str_ironcore_config_test_wdf4aStr, str_ironcore_config_test_wdf4bStr, str_ironcore_config_test_wdf4cStr}},
 	} {
 		shoot, err := renderShootManifest(defaults, "account", "shoot", 1, tc.maxNodes)
 		if err != nil {
@@ -168,7 +180,7 @@ func TestIronCoreZonesFollowWorkerMaximum(t *testing.T) {
 		if strings.Join(zones, ",") != strings.Join(tc.want, ",") {
 			t.Fatalf("maximum %d: zones %v, want %v", tc.maxNodes, zones, tc.want)
 		}
-		maximum, _, _ := unstructured.NestedInt64(worker, "maximum")
+		maximum, _, _ := unstructured.NestedInt64(worker, str_ironcore_config_test_maximumStr)
 		if maximum < int64(len(zones)) {
 			t.Fatalf("maximum %d is lower than zone count %d", maximum, len(zones))
 		}
@@ -180,11 +192,11 @@ func TestIronCoreChartRender(t *testing.T) {
 		t.Skip("helm is required for chart render tests")
 	}
 	chart := "../../charts/apeiroprovider-operator"
-	output, err := exec.Command("helm", "template", "test", chart).CombinedOutput()
+	output, err := exec.Command("helm", "template", str_ironcore_config_test_testStr, chart).CombinedOutput()
 	if err == nil || !strings.Contains(string(output), "scpc.ironcore.projectNamespace is required") {
 		t.Fatalf("default values must fail: %s (%v)", output, err)
 	}
-	output, err = exec.Command("helm", "template", "test", chart, "-f", chart+"/examples/garden-dev.yaml").CombinedOutput()
+	output, err = exec.Command("helm", "template", str_ironcore_config_test_testStr, chart, "-f", chart+"/examples/garden-dev.yaml").CombinedOutput()
 	if err != nil {
 		t.Fatalf("%s: %v", output, err)
 	}
@@ -222,13 +234,13 @@ func TestIronCoreExplicitMachineAndExtraSettings(t *testing.T) {
 	config.Autoscaling = &autoscaling
 	workers, _, _ := unstructured.NestedSlice(config.ShootSpec, "provider", "workers")
 	worker := workers[0].(map[string]interface{})
-	if err := unstructured.SetNestedField(worker, "memory-intel1-8cpu", "machine", "type"); err != nil {
+	if err := unstructured.SetNestedField(worker, "memory-intel1-8cpu", "machine", str_ironcore_config_test_typeKey); err != nil {
 		t.Fatal(err)
 	}
 	if err := unstructured.SetNestedField(worker, "100Gi", "volume", "size"); err != nil {
 		t.Fatal(err)
 	}
-	if err := unstructured.SetNestedStringSlice(worker, []string{"wdf4c"}, "zones"); err != nil {
+	if err := unstructured.SetNestedStringSlice(worker, []string{str_ironcore_config_test_wdf4cStr}, "zones"); err != nil {
 		t.Fatal(err)
 	}
 	if err := unstructured.SetNestedSlice(config.ShootSpec, []interface{}{worker}, "provider", "workers"); err != nil {
@@ -242,7 +254,7 @@ func TestIronCoreExplicitMachineAndExtraSettings(t *testing.T) {
 	if err := unstructured.SetNestedStringSlice(config.ShootSpec, []string{"https://old-issuer.example.test"}, "kubernetes", "kubeAPIServer", "serviceAccountConfig", "acceptedIssuers"); err != nil {
 		t.Fatal(err)
 	}
-	config.ShootSpec["extensions"] = []interface{}{map[string]interface{}{"type": "shoot-cert-service"}}
+	config.ShootSpec["extensions"] = []interface{}{map[string]interface{}{str_ironcore_config_test_typeKey: "shoot-cert-service"}}
 	if err := unstructured.SetNestedField(config.ShootSpec, "10.0.0.0/16", "networking", "nodes"); err != nil {
 		t.Fatal(err)
 	}
@@ -261,7 +273,7 @@ func TestIronCoreExplicitMachineAndExtraSettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	shoot, err := renderDefaultShootManifest(defaults, "account", "test")
+	shoot, err := renderDefaultShootManifest(defaults, "account", str_ironcore_config_test_testStr)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -295,7 +307,7 @@ func TestIronCoreExplicitMachineAndExtraSettings(t *testing.T) {
 		t.Fatalf("vxlan override lost: %v %v %v", vxlan, found, err)
 	}
 	zones, _, _ := unstructured.NestedStringSlice(worker, "zones")
-	if len(zones) != 1 || zones[0] != "wdf4c" {
+	if len(zones) != 1 || zones[0] != str_ironcore_config_test_wdf4cStr {
 		t.Fatal(zones)
 	}
 	checkSingleZoneWorkerCounts(t, worker, len(zones))
@@ -328,7 +340,7 @@ func TestIronCoreShootCallerKeepsManagedIssuer(t *testing.T) {
 	}
 	r := &ShootReconciler{defaults: defaults}
 	sh := &apeirov1alpha1.IronCoreShoot{ObjectMeta: metav1.ObjectMeta{Name: "sc-demo", Namespace: "account"}}
-	name := gardenShootName("IronCoreShoot", sh.Namespace, sh.Name)
+	name := gardenShootName(str_ironcore_config_test_ironCoreShootKind, sh.Namespace, sh.Name)
 	garden := newFakeGardener()
 	if err := r.createShoot(context.Background(), garden, sh, name); err != nil {
 		t.Fatal(err)
@@ -350,12 +362,12 @@ func TestIronCoreShootCallerKeepsManagedIssuer(t *testing.T) {
 
 func checkSingleZoneWorkerCounts(t *testing.T, worker map[string]interface{}, zoneCount int) {
 	t.Helper()
-	for _, key := range []string{"minimum", "maximum"} {
+	for _, key := range []string{"minimum", str_ironcore_config_test_maximumStr} {
 		count, found, err := unstructured.NestedInt64(worker, key)
 		if err != nil || !found || count != 1 {
 			t.Fatalf("single-zone %s must preserve one requested worker: %v (%v)", key, worker[key], err)
 		}
-		if key == "maximum" && count < int64(zoneCount) {
+		if key == str_ironcore_config_test_maximumStr && count < int64(zoneCount) {
 			t.Fatal("single-zone Shoot violates Gardener's maximum >= zone count rule")
 		}
 	}

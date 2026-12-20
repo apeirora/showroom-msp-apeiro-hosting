@@ -40,6 +40,12 @@ import (
 )
 
 const (
+	str_shoot_controller_apiVersionKey = "apiVersion"
+	str_shoot_controller_nameKey       = "name"
+	str_shoot_controller_namespaceKey  = "namespace"
+	str_shoot_controller_trueStr       = "true"
+)
+const (
 	shootFinalizer = "apeiro.eu/provider"
 
 	conditionReady = "Ready"
@@ -155,7 +161,7 @@ func (r *ShootReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl
 			return ctrl.Result{RequeueAfter: providerRequeue},
 				r.patchStatus(ctx, sh, scpcPresent, phaseFailed, "ShootCreateFailed", err.Error())
 		}
-		log.Info("Gardener Shoot created", "shoot", shootName, "namespace", sh.GetNamespace(), "name", sh.GetName())
+		log.Info("Gardener Shoot created", "shoot", shootName, str_shoot_controller_namespaceKey, sh.GetNamespace(), str_shoot_controller_nameKey, sh.GetName())
 		return ctrl.Result{RequeueAfter: provisioningRequeue},
 			r.patchStatus(ctx, sh, scpcPresent, phaseProvisioning, "ShootCreated",
 				fmt.Sprintf("Gardener Shoot %q created", shootName))
@@ -270,7 +276,7 @@ func (r *ShootReconciler) ensureKubeconfig(ctx context.Context, g Gardener, sh F
 			ObjectMeta: metav1.ObjectMeta{
 				Name:      secretName,
 				Namespace: sh.GetNamespace(),
-				Labels:    map[string]string{"apeirora.eu/kubeconfig": "true"},
+				Labels:    map[string]string{"apeirora.eu/kubeconfig": str_shoot_controller_trueStr},
 			},
 			Data: map[string][]byte{kubeconfigKey: kubeconfig},
 		}
@@ -471,7 +477,7 @@ func (r *ShootReconciler) validateShootReferences(shoot *unstructured.Unstructur
 }
 
 func (r *ShootReconciler) validateDNSCredentialsRef(ref map[string]interface{}) error {
-	apiVersion, _, err := unstructured.NestedString(ref, "apiVersion")
+	apiVersion, _, err := unstructured.NestedString(ref, str_shoot_controller_apiVersionKey)
 	if err != nil || apiVersion != "v1" {
 		return fmt.Errorf("%w: apiVersion must be v1", secretpolicy.ErrDenied)
 	}
@@ -479,11 +485,11 @@ func (r *ShootReconciler) validateDNSCredentialsRef(ref map[string]interface{}) 
 	if err != nil || kind != "Secret" {
 		return fmt.Errorf("%w: kind must be Secret", secretpolicy.ErrDenied)
 	}
-	name, _, err := unstructured.NestedString(ref, "name")
+	name, _, err := unstructured.NestedString(ref, str_shoot_controller_nameKey)
 	if err != nil {
 		return fmt.Errorf("name: %w", err)
 	}
-	namespace, _, err := unstructured.NestedString(ref, "namespace")
+	namespace, _, err := unstructured.NestedString(ref, str_shoot_controller_namespaceKey)
 	if err != nil {
 		return fmt.Errorf("namespace: %w", err)
 	}

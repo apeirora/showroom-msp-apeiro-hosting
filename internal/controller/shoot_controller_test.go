@@ -34,6 +34,10 @@ import (
 	apeirov1alpha1 "github.com/apeirora/showroom-msp-apeiro-hosting/api/v1alpha1"
 )
 
+const (
+	str_shoot_controller_test_openStackShootKind = "OpenStackShoot"
+)
+
 // fakeGardener records Shoots in memory and mints canned kubeconfigs.
 type fakeGardener struct {
 	shoots  map[string]*unstructured.Unstructured
@@ -88,7 +92,7 @@ var _ = Describe("Shoot Controller", func() {
 		gardenerSecret = "test-gardener-kubeconfig"
 	)
 	shKey := types.NamespacedName{Namespace: ns, Name: shName}
-	shootName := gardenShootName("OpenStackShoot", ns, shName)
+	shootName := gardenShootName(str_shoot_controller_test_openStackShootKind, ns, shName)
 
 	var gardener *fakeGardener
 
@@ -99,7 +103,7 @@ var _ = Describe("Shoot Controller", func() {
 			Client:                          k8sClient,
 			Scheme:                          k8sClient.Scheme(),
 			SCPCName:                        scpcName,
-			KindName:                        "OpenStackShoot",
+			KindName:                        str_shoot_controller_test_openStackShootKind,
 			Manifest:                        openstackSCPCManifest,
 			New:                             func() FlavorShoot { return &apeirov1alpha1.OpenStackShoot{} },
 			ControllerName:                  "openstackshoot",
@@ -129,7 +133,7 @@ var _ = Describe("Shoot Controller", func() {
 			_ = k8sClient.Update(ctx, sh)
 			_ = k8sClient.Delete(ctx, sh)
 		}
-		for _, name := range []string{gardenerSecret, kubeconfigSecretName(shName, "OpenStackShoot")} {
+		for _, name := range []string{gardenerSecret, kubeconfigSecretName(shName, str_shoot_controller_test_openStackShootKind)} {
 			s := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
 			_ = k8sClient.Delete(ctx, s)
 		}
