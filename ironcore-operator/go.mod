@@ -1,6 +1,6 @@
 module github.com/apeirora/showroom-msp-apeiro-hosting/ironcore-operator
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/ironcore-dev/ironcore v0.9.0
