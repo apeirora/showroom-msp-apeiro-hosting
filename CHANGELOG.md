@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.38.8](https://github.com/apeirora/showroom-msp-apeiro-hosting/compare/v0.38.7...v0.38.8) (2026-12-24)
+
+
+### Bug Fixes
+
+* align k8s.io to v0.37.0 and refresh SBOM ([#174](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/174)) ([48af219](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/48af2190a8af3bc1ced51544ced4b7bb977fcb9d))
+* bump controller-runtime to v0.25.3 and align k8s.io to v0.37.0 ([#169](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/169)) ([15c7232](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/15c72326dde91ff4be3023c2861586e33b267a1f))
+* bump Go version to 1.27.5 ([#171](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/171)) ([d526d2e](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/d526d2e4c058213962119ca2042ce5d5c29f3b95))
+* correct invalid constants and resolve goconst lint issues ([#173](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/173)) ([498b164](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/498b164ad5a219dedf4eb83bae65f9aa17008bc3))
+* **deps:** update kubernetes monorepo to v0.37.4 ([#146](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/146)) ([e850728](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/e8507280a2a694d6bb212da8c2a8945d925fdba0))
+* **deps:** update kubernetes monorepo to v0.38.0 ([#162](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/162)) ([e6be55e](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/e6be55ebf7ad3180a6f4127e1d1565223b9ce3f1))
+* **deps:** update kubernetes monorepo to v0.38.0 ([#170](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/170)) ([8c37e08](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/8c37e08b2c6e4b70c51213739b33ba5c62218908))
+* **deps:** update kubernetes monorepo to v0.38.0 ([#175](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/175)) ([d10e7ca](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/d10e7ca5b6b9cdae9957452eb9533d5a8516feae))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.36.0 ([#139](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/139)) ([7677cf5](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7677cf5de0ca00c45873defd44bd9176b2fd2cf7))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.37.0 ([#152](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/152)) ([d0fcd40](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/d0fcd40bee4aaec46a9571dffdb5b03cf205b330))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.38.0 ([#159](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/159)) ([a8b22c9](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/a8b22c90e9873f3606e8d402b8b7bc67403cca32))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.39.1 ([#166](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/166)) ([d3157ec](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/d3157ec0adefb570886595566ed9a56985ab5480))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.40.1 ([#178](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/178)) ([7836f25](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7836f2516336cacdde2b084cd5ebd784dbbbe316))
+* **deps:** update module github.com/onsi/ginkgo/v2 to v2.40.2 ([#182](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/182)) ([a897208](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/a897208e1c8a4fcc647c1b7cbee8b37f0da074cb))
+* **deps:** update module github.com/onsi/gomega to v1.45.0 ([#140](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/140)) ([7fcdb05](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7fcdb05281e4438a0f567d1ac5d3ab1f96d0a9a2))
+* **deps:** update module github.com/onsi/gomega to v1.45.1 ([#158](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/158)) ([ade94fc](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/ade94fc4789a1d8aa54df82a21ed53336ee1eb2d))
+* **deps:** update module github.com/onsi/gomega to v1.46.0 ([#161](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/161)) ([7e4972f](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/7e4972fa19ef69605310604d7ac3926210866ee0))
+* **deps:** update module github.com/onsi/gomega to v1.47.1 ([#167](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/167)) ([b725b1a](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/b725b1a531aaddbae57bcac8e848c4ae8b02b79f))
+* **deps:** update module github.com/onsi/gomega to v1.47.2 ([#177](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/177)) ([2edb894](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/2edb894285753b8d3488e50b6ff5830337867651))
+* **deps:** update module github.com/onsi/gomega to v1.47.4 ([#181](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/181)) ([62c5175](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/62c5175ca9f450f84b1307879e28f1f9fd36c40c))
+* **deps:** update module golang.org/x/crypto to v0.61.0 ([#148](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/148)) ([4961f74](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/4961f744ab228edb074c1f5cadc980769e85b82e))
+* **deps:** update module golang.org/x/crypto to v0.62.0 ([#160](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/160)) ([b0299d7](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/b0299d776a5342231488651ae8462f2585b6e53a))
+* lint ([#172](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/172)) ([6cd58e8](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/6cd58e8d561f6bb8f977b2629602331b1f7f22f3))
+* restore k8s.io v0.37 compatibility ([#184](https://github.com/apeirora/showroom-msp-apeiro-hosting/issues/184)) ([fc79849](https://github.com/apeirora/showroom-msp-apeiro-hosting/commit/fc79849b23de168737aa046260c1e1cff6178fd0))
+
 ## [0.38.7](https://github.com/apeirora/showroom-msp-apeiro-hosting/compare/v0.38.6...v0.38.7) (2026-12-08)
 
 
