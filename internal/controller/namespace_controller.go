@@ -34,6 +34,10 @@ import (
 )
 
 const (
+	str_namespace_controller_nameKey      = "name"
+	str_namespace_controller_namespaceKey = "namespace"
+)
+const (
 	// bindExportsAnnotation is written by the bind-watcher-operator onto each
 	// MSP account namespace: a comma-separated list of the KCP APIExport names
 	// bound to that account.
@@ -118,12 +122,12 @@ func (r *NamespaceReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 		if err := r.applySCPC(ctx, ns, scpc); err != nil {
 			if apimeta.IsNoMatchError(err) {
 				// simple-cluster is not installed on this cluster yet.
-				log.Info("SimpleClusterProviderConfig CRD not installed; retrying", "namespace", ns.Name)
+				log.Info("SimpleClusterProviderConfig CRD not installed; retrying", str_namespace_controller_namespaceKey, ns.Name)
 				return ctrl.Result{RequeueAfter: providerRequeue}, nil
 			}
 			return ctrl.Result{}, err
 		}
-		log.V(1).Info("SCPC ensured", "namespace", ns.Name, "name", f.scpcName)
+		log.V(1).Info("SCPC ensured", str_namespace_controller_namespaceKey, ns.Name, str_namespace_controller_nameKey, f.scpcName)
 	}
 
 	// Periodic requeue re-creates the SCPCs if removed out-of-band
@@ -200,6 +204,6 @@ func (r *NamespaceReconciler) ensureSCPCsAbsent(ctx context.Context, namespace s
 func (r *NamespaceReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&corev1.Namespace{}).
-		Named("namespace").
+		Named(str_namespace_controller_namespaceKey).
 		Complete(r)
 }

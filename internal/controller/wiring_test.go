@@ -26,6 +26,11 @@ import (
 	apeirov1alpha1 "github.com/apeirora/showroom-msp-apeiro-hosting/api/v1alpha1"
 )
 
+const (
+	str_wiring_test_ironCoreShootKind  = "IronCoreShoot"
+	str_wiring_test_openStackShootKind = "OpenStackShoot"
+)
+
 // Verifies the manager wiring — in particular that the generic ShootReconciler
 // registers via For(r.New()) with an interface-typed object, and that the
 // NamespaceReconciler's two-flavor Watches build. Reconcile() unit specs
@@ -44,7 +49,7 @@ var _ = Describe("Manager wiring", func() {
 		Expect((&ShootReconciler{
 			Client: mgr.GetClient(), Scheme: mgr.GetScheme(),
 			SCPCName:       openstackSCPCName,
-			KindName:       "OpenStackShoot",
+			KindName:       str_wiring_test_openStackShootKind,
 			Manifest:       openstackSCPCManifest,
 			New:            func() FlavorShoot { return &apeirov1alpha1.OpenStackShoot{} },
 			ControllerName: "openstackshoot",
@@ -53,7 +58,7 @@ var _ = Describe("Manager wiring", func() {
 		Expect((&ShootReconciler{
 			Client: mgr.GetClient(), Scheme: mgr.GetScheme(),
 			SCPCName:       ironcoreSCPCName,
-			KindName:       "IronCoreShoot",
+			KindName:       str_wiring_test_ironCoreShootKind,
 			Manifest:       ironcoreManifest,
 			New:            func() FlavorShoot { return &apeirov1alpha1.IronCoreShoot{} },
 			ControllerName: "ironcoreshoot",
