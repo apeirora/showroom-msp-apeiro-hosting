@@ -98,7 +98,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `gomodules.xyz/jsonpatch/v2` | `v2.5.0` | ironcore-operator |
 | `google.golang.org/genproto/googleapis/api` | `v0.0.0-20260803160001-6ac0973c030d` | apeiro-provider-operator |
 | `google.golang.org/genproto/googleapis/rpc` | `v0.0.0-20260803160001-6ac0973c030d` | apeiro-provider-operator |
-| `google.golang.org/grpc` | `v1.83.1` | apeiro-provider-operator |
+| `google.golang.org/grpc` | `v1.83.2` | apeiro-provider-operator |
 | `k8s.io/api` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
 | `k8s.io/apiextensions-apiserver` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
 | `k8s.io/apiserver` | `v0.37.0` | apeiro-provider-operator |
