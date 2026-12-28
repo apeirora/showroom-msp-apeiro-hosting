@@ -136,8 +136,8 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/fxamacker/cbor/v2` | `v2.9.4` | apeiro-provider-operator, ironcore-operator |
 | `github.com/go-task/slim-sprig/v3` | `v3.0.0` | apeiro-provider-operator |
 | `github.com/json-iterator/go` | `v1.1.12` | apeiro-provider-operator, ironcore-operator |
-| `github.com/onsi/ginkgo/v2` | `v2.40.4` | apeiro-provider-operator |
-| `github.com/onsi/gomega` | `v1.47.5` | apeiro-provider-operator |
+| `github.com/onsi/ginkgo/v2` | `v2.41.0` | apeiro-provider-operator |
+| `github.com/onsi/gomega` | `v1.47.6` | apeiro-provider-operator |
 | `github.com/x448/float16` | `v0.8.4` | apeiro-provider-operator, ironcore-operator |
 | `go.uber.org/multierr` | `v1.11.0` | apeiro-provider-operator, ironcore-operator |
 | `go.uber.org/zap` | `v1.27.1` | apeiro-provider-operator, ironcore-operator |
@@ -184,7 +184,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | Dependency | Version | Used by |
 |---|---|---|
 | `github.com/google/cel-go` | `v0.29.2` | apeiro-provider-operator |
-| `github.com/google/pprof` | `v0.0.0-20261213200306-ca7c90aa472b` | apeiro-provider-operator |
+| `github.com/google/pprof` | `v0.0.0-20261226191747-6a9d7e0fa8d5` | apeiro-provider-operator |
 | `github.com/prometheus/client_golang` | `v1.24.0` | apeiro-provider-operator, ironcore-operator |
 | `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | `v0.69.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel` | `v1.47.0` | apeiro-provider-operator |
