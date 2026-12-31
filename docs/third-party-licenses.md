@@ -39,6 +39,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 
 | Dependency | Resolved licence |
 |---|---|
+| `github.com/grpc-ecosystem/grpc-gateway/v2` v2.34.0 | `UNKNOWN` |
 | `github.com/ironcore-dev/ironcore` v0.9.0 | `Apache-2.0` |
 | `github.com/prometheus/client_golang` v1.24.0 | `Apache-2.0` |
 | `github.com/prometheus/client_model` v0.6.2 | `Apache-2.0` |
@@ -65,7 +66,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `@ui5/webcomponents-react` | `2.29.2` | ui |
 | `@ui5/webcomponents-react-base` | `2.29.2` | ui |
 | `@ui5/webcomponents-theming` | `2.29.0` | ui |
-| `cel.dev/expr` | `v0.25.2` | apeiro-provider-operator |
+| `cel.dev/expr` | `v0.25.3` | apeiro-provider-operator |
 | `github.com/go-logr/logr` | `v1.4.4` | apeiro-provider-operator, ironcore-operator |
 | `github.com/go-logr/stdr` | `v1.2.2` | apeiro-provider-operator |
 | `github.com/go-logr/zapr` | `v1.3.0` | apeiro-provider-operator, ironcore-operator |
@@ -96,9 +97,9 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `go.opentelemetry.io/proto/otlp` | `v1.11.0` | apeiro-provider-operator |
 | `gomodules.xyz/jsonpatch/v2` | `v2.4.0` | apeiro-provider-operator |
 | `gomodules.xyz/jsonpatch/v2` | `v2.5.0` | ironcore-operator |
-| `google.golang.org/genproto/googleapis/api` | `v0.0.0-20260803160001-6ac0973c030d` | apeiro-provider-operator |
-| `google.golang.org/genproto/googleapis/rpc` | `v0.0.0-20260803160001-6ac0973c030d` | apeiro-provider-operator |
-| `google.golang.org/grpc` | `v1.83.1` | apeiro-provider-operator |
+| `google.golang.org/genproto/googleapis/api` | `v0.0.0-20261202194610-22e8acf14972` | apeiro-provider-operator |
+| `google.golang.org/genproto/googleapis/rpc` | `v0.0.0-20261202194610-22e8acf14972` | apeiro-provider-operator |
+| `google.golang.org/grpc` | `v1.85.0` | apeiro-provider-operator |
 | `k8s.io/api` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
 | `k8s.io/apiextensions-apiserver` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
 | `k8s.io/apiserver` | `v0.37.0` | apeiro-provider-operator |
@@ -129,7 +130,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/Masterminds/semver/v3` | `v3.5.0` | apeiro-provider-operator |
 | `github.com/beorn7/perks` | `v1.0.1` | apeiro-provider-operator, ironcore-operator |
 | `github.com/blang/semver/v4` | `v4.0.0` | apeiro-provider-operator |
-| `github.com/cenkalti/backoff/v5` | `v5.0.3` | apeiro-provider-operator |
+| `github.com/cenkalti/backoff/v7` | `v7.0.3` | apeiro-provider-operator |
 | `github.com/cespare/xxhash/v2` | `v2.3.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/emicklei/go-restful/v3` | `v3.13.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/felixge/httpsnoop` | `v1.0.4` | apeiro-provider-operator |
@@ -158,13 +159,13 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/fsnotify/fsnotify` | `v1.9.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/google/go-cmp` | `v0.7.0` | apeiro-provider-operator |
 | `github.com/google/uuid` | `v1.6.0` | apeiro-provider-operator, ironcore-operator |
-| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.29.0` | apeiro-provider-operator |
+| `github.com/grpc-ecosystem/grpc-gateway/v2` | `v2.34.0` | apeiro-provider-operator |
 | `github.com/munnerz/goautoneg` | `v0.0.0-20191010083416-a7dc8b61c822` | apeiro-provider-operator, ironcore-operator |
 | `github.com/pmezard/go-difflib` | `v1.0.1-0.20181226105442-5d4384ee4fb2` | apeiro-provider-operator, ironcore-operator |
 | `github.com/spf13/pflag` | `v1.0.10` | apeiro-provider-operator, ironcore-operator |
 | `go4.org/netipx` | `v0.0.0-20231129151722-fdeea329fbba` | ironcore-operator |
 | `golang.org/x/crypto` | `v0.62.0` | ironcore-operator |
-| `golang.org/x/exp` | `v0.0.0-20260410095643-746e56fc9e2f` | apeiro-provider-operator |
+| `golang.org/x/exp` | `v0.0.0-20261113113407-e3970619a1a4` | apeiro-provider-operator |
 | `golang.org/x/mod` | `v0.44.0` | apeiro-provider-operator |
 | `golang.org/x/net` | `v0.65.0` | apeiro-provider-operator, ironcore-operator |
 | `golang.org/x/oauth2` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
@@ -189,7 +190,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | `v0.69.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel` | `v1.48.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel/exporters/otlp/otlptrace` | `v1.48.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` | `v1.45.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` | `v1.48.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel/log` | `v1.48.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel/metric` | `v1.48.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel/sdk` | `v1.48.0` | apeiro-provider-operator |
