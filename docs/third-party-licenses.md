@@ -92,7 +92,7 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/prometheus/common` | `v0.70.0` | apeiro-provider-operator, ironcore-operator |
 | `github.com/prometheus/procfs` | `v0.21.1` | apeiro-provider-operator, ironcore-operator |
 | `github.com/spf13/cobra` | `v1.10.2` | apeiro-provider-operator |
-| `go.opentelemetry.io/auto/sdk` | `v1.2.1` | apeiro-provider-operator |
+| `go.opentelemetry.io/auto/sdk` | `v1.2.2` | apeiro-provider-operator |
 | `go.opentelemetry.io/proto/otlp` | `v1.11.0` | apeiro-provider-operator |
 | `gomodules.xyz/jsonpatch/v2` | `v2.4.0` | apeiro-provider-operator |
 | `gomodules.xyz/jsonpatch/v2` | `v2.5.0` | ironcore-operator |
@@ -187,13 +187,13 @@ in the Go module cache and is recorded in `OVERRIDES` in
 | `github.com/google/pprof` | `v0.0.0-20261226191747-6a9d7e0fa8d5` | apeiro-provider-operator |
 | `github.com/prometheus/client_golang` | `v1.24.0` | apeiro-provider-operator, ironcore-operator |
 | `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` | `v0.69.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel` | `v1.47.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/exporters/otlp/otlptrace` | `v1.45.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel` | `v1.48.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/exporters/otlp/otlptrace` | `v1.48.0` | apeiro-provider-operator |
 | `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` | `v1.45.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/log` | `v1.47.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/metric` | `v1.47.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/sdk` | `v1.47.0` | apeiro-provider-operator |
-| `go.opentelemetry.io/otel/trace` | `v1.47.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/log` | `v1.48.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/metric` | `v1.48.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/sdk` | `v1.48.0` | apeiro-provider-operator |
+| `go.opentelemetry.io/otel/trace` | `v1.48.0` | apeiro-provider-operator |
 | `k8s.io/apimachinery` | `v0.37.0` | apeiro-provider-operator, ironcore-operator |
 | `k8s.io/utils` | `v0.0.0-20260626114624-be93311217bd` | apeiro-provider-operator, ironcore-operator |
 | `sigs.k8s.io/json` | `v0.0.0-20250730193827-2d320260d730` | apeiro-provider-operator, ironcore-operator |
